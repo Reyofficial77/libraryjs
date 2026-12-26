@@ -3,11 +3,11 @@ import { PlusCircle, CheckCircle2, AlertCircle } from 'lucide-react'
 import { z } from 'zod'
 
 const submissionSchema = z.object({
-  name: z.string().min(2, 'Nama pustaka minimal 2 karakter'),
-  npmPackage: z.string().min(2, 'Nama package npm wajib diisi'),
-  category: z.string().min(1, 'Pilih kategori'),
-  description: z.string().min(10, 'Deskripsi minimal 10 karakter'),
-  repository: z.string().url('URL repository GitHub tidak valid'),
+  name: z.string().min(2, 'Library name must be at least 2 characters'),
+  npmPackage: z.string().min(2, 'npm package name is required'),
+  category: z.string().min(1, 'Select a category'),
+  description: z.string().min(10, 'Description must be at least 10 characters'),
+  repository: z.string().url('Invalid GitHub repository URL'),
 })
 
 export function Submit() {
@@ -54,30 +54,30 @@ export function Submit() {
       })
       if (!res.ok) {
         const err = await res.json().catch(() => ({}))
-        setErrors({ form: err?.error?.message || 'Gagal mengirim pustaka.' })
+        setErrors({ form: err?.error?.message || 'Failed to submit library.' })
         return
       }
       setSubmitted(true)
     } catch {
-      setErrors({ form: 'Tidak dapat terhubung ke server.' })
+      setErrors({ form: 'Unable to connect to the server.' })
     }
   }
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-8">
       <div className="space-y-2 text-center">
-        <h1 className="text-2xl md:text-3xl font-bold text-slate-900">Kirim Pustaka JavaScript</h1>
+        <h1 className="text-2xl md:text-3xl font-bold text-slate-900">Submit a JavaScript Library</h1>
         <p className="text-sm text-slate-600">
-          Tambahkan pustaka atau tool open-source baru ke dalam direktori LibraryJS. Pengiriman akan melalui kurasi admin.
+          Add a new open-source library or tool to the LibraryJS directory. Submissions undergo admin curation.
         </p>
       </div>
 
       {submitted ? (
         <div className="p-8 bg-white border border-emerald-200 rounded-sm text-center space-y-4">
           <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
-          <h2 className="text-xl font-bold text-slate-900">Pustaka Berhasil Dikirim!</h2>
+          <h2 className="text-xl font-bold text-slate-900">Library Submitted Successfully!</h2>
           <p className="text-sm text-slate-600 max-w-md mx-auto">
-            Terima kasih atas kontribusi Anda. Tim admin akan memverifikasi dan meninjau pustaka <span className="font-semibold text-slate-900">{formData.name}</span> sebelum dipublikasikan.
+            Thank you for your contribution. The admin team will review and verify <span className="font-semibold text-slate-900">{formData.name}</span> before publication.
           </p>
           <button
             onClick={() => {
@@ -86,20 +86,20 @@ export function Submit() {
             }}
             className="px-6 py-2.5 bg-electric-600 text-white rounded-sm text-sm font-medium hover:bg-electric-700"
           >
-            Kirim Pustaka Lain
+            Submit Another Library
           </button>
         </div>
       ) : (
         <form onSubmit={handleSubmit} className="bg-white border border-slate-200 rounded-sm p-6 md:p-8 space-y-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Nama Pustaka</label>
+              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Library Name</label>
               <input
                 type="text"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
-                placeholder="Contoh: React Router"
+                placeholder="e.g. React Router"
                 className={`w-full px-3 py-2 text-sm bg-white border rounded-sm focus:outline-none ${
                   errors.name ? 'border-red-500' : 'border-slate-300 focus:border-electric-600'
                 }`}
@@ -108,13 +108,13 @@ export function Submit() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Nama Paket npm</label>
+              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">npm Package Name</label>
               <input
                 type="text"
                 name="npmPackage"
                 value={formData.npmPackage}
                 onChange={handleChange}
-                placeholder="Contoh: react-router-dom"
+                placeholder="e.g. react-router-dom"
                 className={`w-full px-3 py-2 text-sm bg-white border rounded-sm focus:outline-none ${
                   errors.npmPackage ? 'border-red-500' : 'border-slate-300 focus:border-electric-600'
                 }`}
@@ -125,7 +125,7 @@ export function Submit() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Kategori</label>
+              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Category</label>
               <select
                 name="category"
                 value={formData.category}
@@ -142,7 +142,7 @@ export function Submit() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">URL Repository GitHub</label>
+              <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">GitHub Repository URL</label>
               <input
                 type="text"
                 name="repository"
@@ -158,13 +158,13 @@ export function Submit() {
           </div>
 
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Deskripsi Singkat</label>
+            <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Short Description</label>
             <textarea
               name="description"
               rows={4}
               value={formData.description}
               onChange={handleChange}
-              placeholder="Jelaskan fungsi utama dan keunggulan pustaka ini..."
+              placeholder="Explain the main features and benefits of this library..."
               className={`w-full px-3 py-2 text-sm bg-white border rounded-sm focus:outline-none ${
                 errors.description ? 'border-red-500' : 'border-slate-300 focus:border-electric-600'
               }`}
@@ -177,7 +177,7 @@ export function Submit() {
             className="w-full py-3 bg-electric-600 text-white font-medium rounded-sm hover:bg-electric-700 transition-colors flex items-center justify-center gap-2"
           >
             <PlusCircle className="w-4 h-4" />
-            <span>Kirim Pustaka</span>
+            <span>Submit Library</span>
           </button>
           {errors.form && (
             <p className="text-xs text-red-500 text-center flex items-center justify-center gap-1">

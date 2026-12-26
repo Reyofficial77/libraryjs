@@ -1,12 +1,12 @@
 ---
 title: "LibraryJS — Design System & UI/UX Specification"
-description: "Spesifikasi identitas visual, design system, komponen, pola interaksi, responsivitas, dan aksesibilitas LibraryJS."
+description: "Visual identity, design system, components, interaction patterns, responsiveness, and accessibility specification for LibraryJS."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
 document_type: "design"
 slug: "design-specification"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
@@ -15,22 +15,22 @@ tags:
 
 # LibraryJS — Design System & UI/UX Specification
 
-**Version:** 2.0.0  
-**Status:** Refined Design Specification  
+**Version:** 2.0.0
+**Status:** Refined Design Specification
 **Product:** JavaScript Library Directory
 
 ## 1. Product Identity
 
-LibraryJS adalah direktori terpusat untuk menemukan, menjelajahi, mengevaluasi, dan membandingkan library, framework, package, serta tools JavaScript.
+LibraryJS is a centralized directory for discovering, exploring, evaluating, and comparing libraries, frameworks, packages, and tools in the JavaScript ecosystem.
 
 **Design identity:** Modern Developer Ecosystem.
 
-Karakter:
+Character:
 - Professional, technical, minimal, organized, trustworthy.
-- Content-first, bukan dekorasi-first.
-- Referensi prinsip: GitHub untuk struktur informasi, npm untuk package discovery, Linear untuk kerapian interaksi, Vercel untuk presentasi visual. Jangan menyalin desain secara langsung.
+- Content-first, not decoration-first.
+- Reference principles: GitHub for information structure, npm for package discovery, Linear for interaction polish, Vercel for visual presentation. Do not copy designs directly.
 
-Hindari template generik, gradient berlebihan, glow, dekorasi tanpa fungsi, shadow dramatis, dan kartu bersarang yang tidak perlu.
+Avoid generic templates, excessive gradients, glow, decoration without function, dramatic shadows, and unnecessary nested cards.
 
 ## 2. Design Tokens
 
@@ -44,7 +44,7 @@ Hindari template generik, gradient berlebihan, glow, dekorasi tanpa fungsi, shad
 | Focus | `#60A5FA` |
 | Subtle | `#EFF6FF` |
 
-Electric Blue adalah satu-satunya aksen utama. Warna semantic hanya untuk status.
+Electric Blue is the only primary accent. Semantic colors are for status only.
 
 ### 2.2 Dark Theme
 
@@ -83,14 +83,14 @@ Electric Blue adalah satu-satunya aksen utama. Warna semantic hanya untuk status
 - Error: `#DC5454`
 - Information: `#3B82F6`
 
-Gunakan semantic colors untuk status yang bermakna, bukan dekorasi.
+Use semantic colors for meaningful status, not decoration.
 
 ### 2.5 Distribution
 
-Gunakan 60-30-10 sebagai panduan:
-- 60% background dan surface besar.
-- 30% surface sekunder dan struktur.
-- 10% aksen dan status.
+Use 60-30-10 as a guide:
+- 60% background and large surfaces.
+- 30% secondary surfaces and structure.
+- 10% accents and statuses.
 
 ## 3. Typography
 
@@ -110,11 +110,11 @@ Gunakan 60-30-10 sebagai panduan:
 | Small | 12px | 400 | 1.5 |
 | Caption | 11px | 500 | 1.45 |
 
-Gunakan sentence case. Package names, commands, dan versi menggunakan monospace. Jaga lebar paragraf agar mudah dibaca.
+Use sentence case. Package names, commands, and versions use monospace. Keep paragraph widths easy to read.
 
 ## 4. Spacing & Layout
 
-Spacing scale berbasis 4px: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80px.
+4px-based spacing scale: 4, 8, 12, 16, 20, 24, 32, 40, 48, 64, 80px.
 
 - Max content width: 1280px.
 - Desktop padding: 32px.
@@ -129,25 +129,25 @@ Radius:
 - Large panels: 14px.
 - Pills: 999px.
 
-Gunakan border tipis dan shadow hanya untuk menunjukkan elevation.
+Use thin borders and shadows only to indicate elevation.
 
 ## 5. Navigation
 
 ### Desktop
-Top navigation compact:
-- Kiri: LibraryJS brand, Explore, Categories, Compare.
-- Tengah/fleksibel: akses search.
-- Kanan: Submit Library, theme switcher, account menu.
+Compact top navigation:
+- Left: LibraryJS brand, Explore, Categories, Compare.
+- Center/flexible: search access.
+- Right: Submit Library, theme switcher, account menu.
 
 ### Mobile
-Header ringkas:
+Compact header:
 - Logo.
 - Search action.
 - Menu button.
 
-Menu menampung Explore, Categories, Compare, Submit Library, dan account actions. Jangan sekadar mengecilkan desktop nav.
+The menu holds Explore, Categories, Compare, Submit Library, and account actions. Do not just shrink the desktop nav.
 
-Active route menggunakan perubahan teks/background yang halus dan accessible semantics.
+The active route uses subtle text/background changes and accessible semantics.
 
 ## 6. Information Architecture
 
@@ -169,13 +169,13 @@ Admin:
 - Submissions
 - Synchronization
 
-Admin memakai navigation context terpisah dari public site.
+Admin uses separate navigation context from the public site.
 
 ## 7. Page Specifications
 
 ### 7.1 Homepage
 
-Urutan:
+Order:
 1. Global navigation.
 2. Hero.
 3. Search.
@@ -187,45 +187,45 @@ Urutan:
 
 Hero headline: **Discover the JavaScript Ecosystem.**
 
-Supporting text: “Find the right JavaScript libraries, frameworks, and tools for your next project.”
+Supporting text: "Find the right JavaScript libraries, frameworks, and tools for your next project."
 
 Primary CTA: Explore Libraries. Secondary CTA: Browse Categories.
 
-Search placeholder: “Search libraries, packages, or tools...”
+Search placeholder: "Search libraries, packages, or tools..."
 
-Hero harus menonjolkan search dan pesan produk. Jangan menambahkan ilustrasi besar yang mengalihkan perhatian.
+The hero must emphasize search and the product message. Do not add large illustrations that distract.
 
 ### 7.2 Explore
 
-Urutan:
-- Breadcrumb dan heading.
+Order:
+- Breadcrumb and heading.
 - Search.
-- Filter dan sorting.
+- Filters and sorting.
 - Result count.
 - Library grid/list.
 - Pagination.
 
-Search mencakup nama, package, deskripsi, tag, dan kategori.
+Search covers name, package, description, tags, and categories.
 
-Filter: category, license, framework compatibility, maintenance status hanya jika terverifikasi, dan package manager availability jika relevan.
+Filters: category, license, framework compatibility, maintenance status only if verified, and package manager availability if relevant.
 
-Sort: relevance, name A–Z, recently added, recently updated, GitHub stars, npm downloads. Metrik popularitas wajib mencantumkan sumber dan waktu pembaruan.
+Sort: relevance, name A–Z, recently added, recently updated, GitHub stars, npm downloads. Popularity metrics must state the source and update time.
 
-Filter mendukung multi-select, active filter chips, clear all, URL query state, dan empty state.
+Filters support multi-select, active filter chips, clear all, URL query state, and empty state.
 
 ### 7.3 Library Card
 
-Wajib: logo/fallback, nama, deskripsi singkat, kategori utama, package name, bookmark action.
+Required: logo/fallback, name, short description, primary category, package name, bookmark action.
 
-Opsional: GitHub stars, latest version, license jika data tersedia.
+Optional: GitHub stars, latest version, license if data is available.
 
-Klik kartu membuka detail. Bookmark tidak boleh memicu navigasi kartu. Hover halus, keyboard focus jelas. Jangan memakai stock image acak.
+Clicking a card opens detail. Bookmark must not trigger card navigation. Smooth hover, clear keyboard focus. Do not use random stock images.
 
 ### 7.4 Library Detail
 
-Header: logo, nama, deskripsi, kategori, package identifier, bookmark, website, repository.
+Header: logo, name, description, categories, package identifier, bookmark, website, repository.
 
-Desktop: main content + secondary sidebar. Mobile: satu kolom.
+Desktop: main content + secondary sidebar. Mobile: single column.
 
 Sections:
 - Overview
@@ -238,41 +238,41 @@ Sections:
 - License
 - Related libraries
 
-Installation panel menyediakan tab npm, pnpm, yarn, bun hanya jika command dapat ditentukan dengan benar. Tombol copy memberi feedback. Jangan mengarang command.
+The installation panel provides npm, pnpm, yarn, bun tabs only if the commands can be determined correctly. The copy button gives feedback. Do not invent commands.
 
-Repository metadata dapat mencakup stars, forks, open issues, latest release, last update, dan license. Sumber serta freshness data harus tersedia.
+Repository metadata may include stars, forks, open issues, latest release, last update, and license. Source and data freshness must be available.
 
 ### 7.5 Categories
 
-Search categories dan responsive grid. Item memuat icon Lucide, nama, deskripsi, jumlah library jika diketahui. Hindari warna berbeda tanpa alasan untuk setiap kategori.
+Search categories and a responsive grid. Items include a Lucide icon, name, description, and library count if known. Avoid different colors for each category without reason.
 
 ### 7.6 Category Detail
 
-Reuse Explore interface: breadcrumb, heading, description, search within category, filters, sorting, results. Jangan membuat pola browsing yang tidak konsisten.
+Reuse the Explore interface: breadcrumb, heading, description, search within category, filters, sorting, results. Do not create inconsistent browsing patterns.
 
 ### 7.7 Compare
 
-Library selector dan comparison table. Maksimal 4 item pada MVP. Bandingkan description, category, version, license, compatibility, stars, downloads, last update, documentation. Field kosong ditampilkan sebagai unavailable; jangan membuat skor atau ranking fiktif.
+Library selector and comparison table. Maximum 4 items in the MVP. Compare description, category, version, license, compatibility, stars, downloads, last update, documentation. Empty fields are shown as unavailable; do not fabricate scores or rankings.
 
 ### 7.8 Bookmarks
 
-Heading, search saved libraries, category filters, saved grid. Pengunjung tanpa login mendapat prompt autentikasi saat mencoba fitur akun.
+Heading, search saved libraries, category filters, saved grid. Visitors without login get an authentication prompt when trying account features.
 
 ### 7.9 Submit Library
 
-Form dengan field package/name, description, official website atau repository, suggested category, optional docs dan tags. Gunakan label jelas, inline validation, loading, success, dan error states.
+Form with package/name, description, official website or repository, suggested category, optional docs and tags. Use clear labels, inline validation, loading, success, and error states.
 
 ### 7.10 Admin
 
-UI berorientasi produktivitas dan akurasi.
+UI oriented toward productivity and accuracy.
 
-Overview menampilkan jumlah library, kategori, pending submissions, sync activity, dan admin activity hanya dari data aktual.
+Overview shows library count, category count, pending submissions, sync activity, and admin activity from actual data only.
 
 Library table: library, package, category, status, last updated, actions.
 
-Submission: detail, approve, reject, request changes bila tersedia.
+Submission: detail, approve, reject, request changes if available.
 
-Synchronization: status, last success, error summary. Secret tidak pernah ditampilkan.
+Synchronization: status, last success, error summary. Secrets are never displayed.
 
 ## 8. Component System
 
@@ -291,18 +291,18 @@ LibraryCard, LibraryGrid, LibraryList, LibraryLogo, LibraryMetadata, LibraryStat
 Data:
 DataTable, EmptyState, LoadingState, ErrorState, StatusIndicator, ComparisonTable.
 
-Gunakan Radix UI primitives bila sesuai. Komponen harus memiliki state yang relevan: default, hover, focus, active, disabled, loading, error, selected.
+Use Radix UI primitives where appropriate. Components must have relevant states: default, hover, focus, active, disabled, loading, error, selected.
 
 ## 9. Interaction
 
-Button variants: primary, secondary, outline, ghost, destructive. Gunakan satu primary action per logical section jika memungkinkan.
+Button variants: primary, secondary, outline, ghost, destructive. Use one primary action per logical section where possible.
 
 Dropdown:
 - Keyboard navigation.
 - Close on outside click.
-- Close after selection bila sesuai.
-- Selected value terlihat.
-- Focus state jelas.
+- Close after selection where appropriate.
+- Selected value is visible.
+- Clear focus state.
 
 Search:
 - Clear action.
@@ -311,9 +311,9 @@ Search:
 - Keyboard accessibility.
 
 Feedback:
-- Toast untuk aksi ringan.
-- Inline error untuk validasi.
-- Confirmation dialog untuk tindakan destruktif.
+- Toast for lightweight actions.
+- Inline error for validation.
+- Confirmation dialog for destructive actions.
 
 ## 10. Responsive Design
 
@@ -325,86 +325,86 @@ Breakpoints:
 - Wide: 1280px+.
 
 Grid:
-- Mobile: 1 kolom.
-- Tablet: 2 kolom.
-- Desktop: 3 kolom.
-- Wide: 3–4 kolom sesuai lebar konten.
+- Mobile: 1 column.
+- Tablet: 2 columns.
+- Desktop: 3 columns.
+- Wide: 3–4 columns depending on content width.
 
-Target touch area minimal 44×44 CSS px. Hindari horizontal overflow. Table dapat memakai horizontal scroll atau stacked layout.
+Minimum touch target 44×44 CSS px. Avoid horizontal overflow. Tables may use horizontal scroll or stacked layout.
 
 ## 11. Theme
 
-Pilihan: Light, Dark, System.
+Options: Light, Dark, System.
 
-Preference disimpan secara konsisten. Hindari flash saat inisialisasi. Gunakan CSS variables semantic. Theme switching tidak boleh mengubah dimensi layout.
+Preference is stored consistently. Avoid flash on initialization. Use semantic CSS variables. Theme switching must not change layout dimensions.
 
 ## 12. Icons & Logos
 
-Gunakan Lucide saja untuk UI icons. Ukuran: inline 14px, standard 16px, navigation 18px, action 20px, empty state 32px.
+Use Lucide only for UI icons. Sizes: inline 14px, standard 16px, navigation 18px, action 20px, empty state 32px.
 
-Logo library memakai aset resmi bila tersedia dan penggunaannya diperbolehkan. Jaga aspect ratio. Jika tidak ada, gunakan fallback yang konsisten.
+Library logos use official assets where available and permitted. Preserve aspect ratio. If unavailable, use a consistent fallback.
 
 ## 13. Motion
 
-Motion bersifat fungsional:
+Motion is functional:
 - Hover 120ms.
 - Button 120ms.
 - Dropdown 150ms.
 - Dialog 180ms.
 - Page transition 180ms.
 
-Hormati `prefers-reduced-motion`. Hindari parallax dan animasi dekoratif berulang.
+Respect `prefers-reduced-motion`. Avoid parallax and repeated decorative animation.
 
 ## 14. States
 
-Setiap halaman data-driven harus memiliki:
-- Loading skeleton sesuai layout.
-- Empty state dengan penjelasan dan tindakan.
-- Error state dengan retry bila sesuai.
-- Partial data state bila sebagian sumber eksternal gagal.
+Every data-driven page must have:
+- Loading skeleton matching the layout.
+- Empty state with explanation and action.
+- Error state with retry where appropriate.
+- Partial data state when some external sources fail.
 
-Bedakan data unavailable dari nilai nol. Jangan menampilkan stack trace, database error, atau secret.
+Distinguish unavailable data from zero values. Do not show stack traces, database errors, or secrets.
 
 ## 15. Accessibility
 
-Target WCAG 2.2 AA:
+WCAG 2.2 AA target:
 - Semantic HTML.
 - Keyboard navigation.
 - Visible focus.
 - Accessible labels.
-- ARIA yang tepat.
-- Contrast memadai.
+- Correct ARIA.
+- Adequate contrast.
 - Reduced motion.
 - Screen-reader feedback.
 - Heading hierarchy.
 
-Warna tidak boleh menjadi satu-satunya indikator status.
+Color must not be the only status indicator.
 
 ## 16. Frontend Design Architecture
 
 Stack: React, Vite, JavaScript, Tailwind CSS, Radix UI, Lucide, React Router.
 
-Gunakan centralized CSS variables dan component styles. Organisasi komponen berdasarkan tanggung jawab: shared UI, navigation, discovery, detail, comparison, auth, admin.
+Use centralized CSS variables and component styles. Organize components by responsibility: shared UI, navigation, discovery, detail, comparison, auth, admin.
 
-UI berkomunikasi melalui service/API layer; jangan mengakses database langsung dari browser.
+The UI communicates through a service/API layer; never access the database directly from the browser.
 
 ## 17. Performance
 
 - Lazy-load non-critical images.
-- Ukuran logo sesuai kebutuhan.
-- Cegah layout shift.
-- Hindari client rendering yang tidak perlu.
-- Optimalkan pencarian dan pagination.
-- Hindari dependency animasi berlebihan.
-- Prioritaskan Core Web Vitals.
+- Logo sizes as needed.
+- Prevent layout shift.
+- Avoid unnecessary client rendering.
+- Optimize search and pagination.
+- Avoid excessive animation dependencies.
+- Prioritize Core Web Vitals.
 
 ## 18. Design QA Checklist
 
-Visual: token benar, typography dan spacing konsisten, radius dan icon konsisten, tidak ada dekorasi berlebihan.
+Visual: correct tokens, consistent typography and spacing, consistent radius and icons, no excessive decoration.
 
-UX: hierarchy jelas, search mudah ditemukan, filter mudah dipahami, feedback tersedia, empty/error states berguna.
+UX: clear hierarchy, search easy to find, filters easy to understand, feedback available, useful empty/error states.
 
-Responsive: 320px, mobile, tablet, desktop, wide; tidak ada overflow.
+Responsive: 320px, mobile, tablet, desktop, wide; no overflow.
 
 Accessibility: keyboard, focus, forms, contrast, reduced motion.
 

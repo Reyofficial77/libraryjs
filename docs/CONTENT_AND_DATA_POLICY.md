@@ -1,12 +1,12 @@
 ---
 title: "LibraryJS — Content & Data Policy"
-description: "Kebijakan kurasi katalog, sumber data, kualitas, atribusi, moderasi, dan pembaruan data LibraryJS."
+description: "LibraryJS catalog curation, data sources, quality, attribution, moderation, and data update policy."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
 document_type: "policy"
 slug: "content-and-data-policy"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
@@ -19,7 +19,7 @@ tags:
 
 ## 1. Purpose
 
-Menjaga agar informasi katalog LibraryJS akurat, transparan, dapat ditelusuri, dan tidak menyesatkan.
+Keep LibraryJS catalog information accurate, transparent, traceable, and not misleading.
 
 ## 2. Data Sources
 
@@ -31,7 +31,7 @@ Potential sources:
 - Maintainer-submitted information.
 - Admin-curated information.
 
-Prioritaskan sumber resmi. Jangan menganggap blog pihak ketiga sebagai sumber otoritatif untuk versi, lisensi, atau status pemeliharaan.
+Prioritize official sources. Do not treat third-party blogs as authoritative sources for version, license, or maintenance status.
 
 ## 3. Curated vs External Data
 
@@ -52,91 +52,91 @@ Prioritaskan sumber resmi. Jangan menganggap blog pihak ketiga sebagai sumber ot
 - Release timestamps.
 - Repository activity.
 
-Simpan provenance dan waktu sinkronisasi untuk external metadata.
+Store provenance and synchronization time for external metadata.
 
 ## 4. Data Freshness
 
-- Tampilkan timestamp sinkronisasi untuk metadata yang mudah berubah.
-- Tentukan jadwal sync sesuai API limits dan kebutuhan produk.
-- Jika data terlalu lama, tandai sebagai stale atau tampilkan tanggal pembaruan.
-- Jangan menyebut data “real-time” kecuali benar-benar diperbarui secara real-time.
-- Jika sync gagal, pertahankan data terakhir yang valid.
+- Display the synchronization timestamp for metadata that changes frequently.
+- Determine the sync schedule according to API limits and product needs.
+- If data is too old, mark it as stale or display the update date.
+- Do not call data "real-time" unless it is truly updated in real time.
+- If sync fails, retain the last valid data.
 
 ## 5. Accuracy Rules
 
-- Null berarti data tidak tersedia.
-- Zero berarti sumber menyatakan nilai nol.
-- Jangan mengisi angka perkiraan.
-- Jangan menyatakan package maintained/unmaintained tanpa kriteria yang terukur.
-- Jangan menyimpulkan keamanan package dari jumlah stars.
-- Jangan membuat rating atau ranking tanpa metodologi yang transparan.
-- Perintah instalasi harus sesuai package identifier yang diverifikasi.
+- Null means data is unavailable.
+- Zero means the source states a zero value.
+- Do not fill in estimated numbers.
+- Do not declare a package maintained/unmaintained without measurable criteria.
+- Do not infer package security from star count.
+- Do not create ratings or rankings without a transparent methodology.
+- Installation commands must match the verified package identifier.
 
 ## 6. Library Submission
 
-Submission komunitas masuk ke status pending.
+Community submissions enter pending status.
 
-Admin memeriksa:
-- Apakah library benar-benar ada.
-- Package name dan repository sesuai.
-- Link tidak berbahaya atau menyesatkan.
-- Deskripsi cukup akurat.
-- Kategori sesuai.
-- Tidak duplikat.
-- Informasi tidak melanggar hak pihak lain.
+Admin checks:
+- Whether the library actually exists.
+- Package name and repository match.
+- Links are not harmful or misleading.
+- Description is sufficiently accurate.
+- Category is appropriate.
+- Not a duplicate.
+- Information does not infringe third-party rights.
 
-Submission dapat ditolak jika spam, duplikat, malicious, atau tidak relevan.
+Submissions can be rejected if spam, duplicate, malicious, or irrelevant.
 
 ## 7. External API Use
 
-- Patuhi terms dan rate limits provider.
+- Comply with provider terms and rate limits.
 - Cache metadata.
-- Jangan scrape secara agresif jika API resmi tersedia.
-- Simpan token hanya di server.
-- Terapkan retry/backoff.
-- Catat sumber dan waktu sync.
-- Jangan menjadikan external API sebagai dependency wajib setiap page view.
+- Do not scrape aggressively when official APIs are available.
+- Store tokens on the server only.
+- Apply retry/backoff.
+- Record the source and sync time.
+- Do not make external APIs a required dependency on every page view.
 
 ## 8. Logos, Trademarks & Copyright
 
-- Gunakan logo sesuai brand guidelines dan izin yang berlaku.
-- Jangan mengklaim afiliasi dengan package maintainer.
-- Sediakan attribution bila diwajibkan.
-- Jangan menyalin dokumentasi lengkap ke LibraryJS tanpa izin.
-- Gunakan deskripsi ringkas yang ditulis sendiri atau diberikan secara sah.
-- Sediakan mekanisme koreksi atau penghapusan atas permintaan yang valid.
+- Use logos according to brand guidelines and applicable permission.
+- Do not claim affiliation with package maintainers.
+- Provide attribution where required.
+- Do not copy full documentation to LibraryJS without permission.
+- Use short descriptions written in-house or lawfully supplied.
+- Provide a correction or removal mechanism for valid requests.
 
 ## 9. Security Review for Links
 
-- Hanya izinkan URL scheme yang aman seperti HTTPS (HTTP hanya jika ada alasan yang sah).
-- Tolak `javascript:`, `data:`, dan scheme berbahaya lainnya.
-- Validasi dan normalisasi URL.
-- Jika server mengambil URL untuk preview/metadata, mitigasi SSRF: blok private IP, localhost, link-local, redirect berbahaya, dan batasi response size/time.
-- External links dibuka dengan rel yang aman.
+- Only allow safe URL schemes such as HTTPS (HTTP only with a valid reason).
+- Reject `javascript:`, `data:`, and other dangerous schemes.
+- Validate and normalize URLs.
+- If the server fetches a URL for preview/metadata, mitigate SSRF: block private IPs, localhost, link-local, dangerous redirects, and limit response size/time.
+- External links open with safe `rel` attributes.
 
 ## 10. Admin Governance
 
-- Hanya admin yang dapat mempublikasikan.
-- Perubahan penting dicatat di audit log.
-- Admin note tidak ditampilkan ke publik.
-- Akses admin ditinjau secara berkala.
-- Jangan menaruh credential atau personal data pada audit metadata.
+- Only admins can publish.
+- Important changes are recorded in the audit log.
+- Admin notes are not displayed publicly.
+- Admin access is reviewed periodically.
+- Do not put credentials or personal data in audit metadata.
 
 ## 11. Correction & Removal
 
-Sediakan jalur untuk melaporkan:
-- Informasi salah.
-- Link rusak.
-- Package tidak resmi.
-- Pelanggaran hak cipta atau merek.
-- Package berbahaya atau menyamar.
+Provide a path to report:
+- Incorrect information.
+- Broken links.
+- Unofficial packages.
+- Copyright or trademark infringement.
+- Hazardous or impersonating packages.
 
-Setiap laporan ditinjau admin dan tindakannya dicatat.
+Every report is reviewed by admins and the action is recorded.
 
 ## 12. User Privacy
 
-Kumpulkan data minimum yang diperlukan.
-- Jangan meminta data pribadi yang tidak relevan.
-- Jangan memasukkan secret ke log.
-- Sediakan kebijakan privasi yang menjelaskan akun, bookmark, submission, analytics, retensi, dan penghapusan.
-- Tentukan prosedur export/delete account sebelum production.
+Collect the minimum data necessary.
+- Do not ask for irrelevant personal data.
+- Do not put secrets in logs.
+- Provide a privacy policy that covers accounts, bookmarks, submissions, analytics, retention, and deletion.
+- Define account export/delete procedures before production.

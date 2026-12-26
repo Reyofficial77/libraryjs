@@ -34,7 +34,7 @@ export function Navbar() {
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari library, framework, tool JavaScript..."
+            placeholder="Search libraries, frameworks, JavaScript tools..."
             className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-sm focus:outline-none focus:border-electric-600"
           />
         </form>
@@ -43,11 +43,11 @@ export function Navbar() {
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600">
           <Link to="/explore" className="hover:text-electric-600 transition-colors flex items-center gap-1.5">
             <BookOpen className="w-4 h-4" />
-            <span>Jelajahi</span>
+            <span>Explore</span>
           </Link>
           <Link to="/submit" className="hover:text-electric-600 transition-colors flex items-center gap-1.5">
             <PlusCircle className="w-4 h-4" />
-            <span>Kirim Library</span>
+            <span>Submit Library</span>
           </Link>
           <a
             href="https://github.com"
@@ -79,7 +79,7 @@ export function Navbar() {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari library..."
+              placeholder="Search libraries..."
               className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-sm focus:outline-none focus:border-electric-600"
             />
           </form>
@@ -90,7 +90,7 @@ export function Navbar() {
               className="px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-sm flex items-center gap-2"
             >
               <BookOpen className="w-4 h-4 text-electric-600" />
-              <span>Jelajahi Katalog</span>
+              <span>Explore Catalog</span>
             </Link>
             <Link
               to="/submit"
@@ -98,7 +98,7 @@ export function Navbar() {
               className="px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-sm flex items-center gap-2"
             >
               <PlusCircle className="w-4 h-4 text-electric-600" />
-              <span>Kirim Library Baru</span>
+              <span>Submit New Library</span>
             </Link>
           </div>
         </div>

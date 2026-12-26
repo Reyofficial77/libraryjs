@@ -14,11 +14,11 @@ export function Footer() {
               <span>Library<span className="text-electric-600">JS</span></span>
             </div>
             <p className="text-sm text-slate-600 max-w-sm">
-              Direktori open-source ekosistem JavaScript terlengkap untuk developer. Kurasi pustaka, framework, dan tool berkualitas tinggi.
+              The most complete open-source JavaScript ecosystem directory for developers. Curated libraries, frameworks, and high-quality tools.
             </p>
           </div>
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Eksplorasi</h4>
+            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Explore</h4>
             <ul className="space-y-2 text-sm text-slate-600">
               <li><Link to="/explore?category=frameworks" className="hover:text-electric-600">Frameworks</Link></li>
               <li><Link to="/explore?category=styling" className="hover:text-electric-600">Styling & UI</Link></li>
@@ -27,17 +27,17 @@ export function Footer() {
             </ul>
           </div>
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Kontribusi</h4>
+            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Contribute</h4>
             <ul className="space-y-2 text-sm text-slate-600">
-              <li><Link to="/submit" className="hover:text-electric-600">Kirim Library</Link></li>
+              <li><Link to="/submit" className="hover:text-electric-600">Submit Library</Link></li>
               <li><a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-electric-600">GitHub Repository</a></li>
               <li><Link to="/explore" className="hover:text-electric-600">API & Data</Link></li>
             </ul>
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} LibraryJS. Dibangun dengan React, Vite, dan Tailwind CSS.</p>
-          <p className="mt-2 sm:mt-0">Didukung oleh ekosistem JavaScript open-source.</p>
+          <p>&copy; {new Date().getFullYear()} LibraryJS. Built with React, Vite, and Tailwind CSS.</p>
+          <p className="mt-2 sm:mt-0">Powered by the open-source JavaScript ecosystem.</p>
         </div>
       </div>
     </footer>

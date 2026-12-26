@@ -1,12 +1,12 @@
 ---
 title: "LibraryJS — Deployment & Environment Guide"
-description: "Panduan konfigurasi environment, deployment Vercel, dan integrasi Neon PostgreSQL untuk LibraryJS."
+description: "Environment configuration, Vercel deployment, and Neon PostgreSQL integration for LibraryJS."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
 document_type: "operations"
 slug: "deployment-guide"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
@@ -15,7 +15,7 @@ tags:
 
 # LibraryJS — Deployment & Environment Guide
 
-**Platform:** Vercel  
+**Platform:** Vercel
 **Database:** Neon PostgreSQL
 
 ## 1. Environments
@@ -34,7 +34,7 @@ Use separate Neon databases or branches for preview and production. Do not point
 3. Create development and production database branches as appropriate.
 4. Copy the pooled connection string for runtime usage.
 5. Keep an unpooled/direct connection string for migration tooling if needed.
-6. Store connection strings only in server-side environment variables.
+5. Store connection strings only in server-side environment variables.
 
 Never put database credentials in frontend code or variables prefixed with `VITE_`.
 
@@ -42,7 +42,7 @@ Never put database credentials in frontend code or variables prefixed with `VITE
 
 1. Import the repository into Vercel.
 2. Configure the correct project root.
-3. Set build command according to `package.json`.
+3. Set the build command according to `package.json`.
 4. Set output directory to `dist` for the Vite frontend.
 5. Configure API Functions using Vercel's supported conventions.
 6. Configure SPA fallback rewrites without intercepting `/api/*`.
@@ -58,7 +58,7 @@ The exact Vercel function runtime and routing configuration must match the selec
 Example `.env.example`:
 
 ```dotenv
-APP_URL=http://localhost:5173
+APP_URL=http://localhost:3000
 DATABASE_URL=
 DATABASE_URL_UNPOOLED=
 AUTH_SECRET=

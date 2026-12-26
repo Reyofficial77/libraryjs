@@ -1,12 +1,12 @@
 ---
 title: "LibraryJS — API Specification"
-description: "Spesifikasi endpoint API, format request dan response, validasi, serta aturan error untuk LibraryJS."
+description: "API endpoint contracts, request and response formats, validation, and error handling rules for LibraryJS."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
 document_type: "technical"
 slug: "api-specification"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
@@ -15,20 +15,20 @@ tags:
 
 # LibraryJS — API Specification
 
-**Version:** 1.0.0  
-**Base URL:** `/api`  
+**Version:** 1.0.0
+**Base URL:** `/api`
 **Format:** JSON
 
 ## 1. Conventions
 
-- Semua endpoint menggunakan HTTPS pada production.
-- Request dan response JSON kecuali disebutkan.
-- Semua input divalidasi di server.
-- Pagination default `page=1`, `limit=20`; maksimum `limit=100`.
-- Sort keys harus berasal dari allowlist.
-- Error response konsisten.
-- Endpoint privat membutuhkan session.
-- Admin endpoint membutuhkan role admin yang diverifikasi server-side.
+- All endpoints use HTTPS in production.
+- Requests and responses are JSON unless stated otherwise.
+- All input is validated on the server.
+- Pagination defaults to `page=1`, `limit=20`; maximum `limit=100`.
+- Sort keys must come from an allowlist.
+- Error responses are consistent.
+- Private endpoints require a session.
+- Admin endpoints require a server-side verified admin role.
 
 ## 2. Standard Response
 
@@ -51,7 +51,7 @@ Error:
 }
 ```
 
-Jangan mengirim stack trace atau detail database ke client.
+Do not send stack traces or database details to the client.
 
 ## 3. Public Libraries
 
@@ -65,9 +65,9 @@ Query:
 - `page`: integer.
 - `limit`: integer.
 
-Hanya library published yang boleh tampil.
+Only published libraries may appear.
 
-Response data item memuat:
+Response data items include:
 - id
 - name
 - slug
@@ -77,27 +77,27 @@ Response data item memuat:
 - categories
 - latestVersion
 - license
-- selected metadata jika tersedia
+- selected metadata if available
 
 ### GET `/api/libraries/:slug`
-Mengembalikan detail library published, kategori, tag, tautan, metadata eksternal, dan related libraries.
+Returns the detail of a published library, its categories, tags, links, external metadata, and related libraries.
 
 ### GET `/api/categories`
-Mengembalikan kategori aktif dan jumlah library published.
+Returns active categories and the number of published libraries.
 
 ### GET `/api/categories/:slug`
-Mengembalikan detail kategori dan library terpublikasi yang terkait.
+Returns category details and associated published libraries.
 
 ## 4. Compare
 
 ### GET `/api/compare`
-Query `ids` berisi 2–4 library IDs.
+Query `ids` contains 2–4 library IDs.
 
-Response berisi field perbandingan yang tersedia. Field tidak tersedia dikembalikan sebagai `null`, bukan angka default yang menyesatkan.
+The response contains the available comparison fields. Fields that are not available are returned as `null`, not misleading default numbers.
 
 ## 5. Authentication
 
-Endpoint disesuaikan dengan auth library yang dipilih. Kontrak konseptual:
+Endpoints are adapted to the chosen auth library. Conceptual contract:
 - POST `/api/auth/register`
 - POST `/api/auth/login`
 - POST `/api/auth/logout`
@@ -106,24 +106,24 @@ Endpoint disesuaikan dengan auth library yang dipilih. Kontrak konseptual:
 - POST `/api/auth/reset-password`
 - POST `/api/auth/verify-email`
 
-Jika auth provider menyediakan route dan format sendiri, dokumentasikan implementasi aktual dan jangan membuat endpoint duplikat.
+If the auth provider supplies its own routes and format, document the actual implementation and do not create duplicate endpoints.
 
-Login/register harus dilindungi rate limiting. Response tidak boleh mengungkap apakah email tertentu terdaftar pada alur reset password.
+Login and register must be protected by rate limiting. Responses must not reveal whether a given email is registered in the password reset flow.
 
 ## 6. Bookmarks
 
-Semua endpoint memerlukan session.
+All endpoints require a session.
 
 ### GET `/api/bookmarks`
-Mengembalikan bookmark milik pengguna aktif dengan pagination.
+Returns the active user's bookmarks with pagination.
 
 ### POST `/api/bookmarks/:libraryId`
-Menambahkan bookmark. Operasi idempotent.
+Adds a bookmark. Idempotent operation.
 
 ### DELETE `/api/bookmarks/:libraryId`
-Menghapus bookmark milik pengguna aktif.
+Removes a bookmark belonging to the active user.
 
-Server mengambil user ID dari session, bukan dari body request.
+The server takes the user ID from the session, not from the request body.
 
 ## 7. Submissions
 
@@ -143,10 +143,10 @@ Request:
 }
 ```
 
-Response status awal: `pending`.
+Initial response status: `pending`.
 
 ### GET `/api/submissions/mine`
-Mengembalikan submission milik pengguna aktif saja.
+Returns only the active user's own submissions.
 
 ## 8. Admin Libraries
 
@@ -158,9 +158,10 @@ Admin required.
 - PATCH `/api/admin/libraries/:id`
 - DELETE `/api/admin/libraries/:id`
 
-Delete sebaiknya menggunakan archive/soft delete pada alur normal. Hard delete memerlukan kebijakan khusus.
+Delete should use archive/soft delete in the normal flow. Hard delete requires a specific policy.
 
 ### Publish
+
 PATCH `/api/admin/libraries/:id/status`
 
 Request:
@@ -168,7 +169,7 @@ Request:
 { "status": "published" }
 ```
 
-Status yang diizinkan: draft, published, archived.
+Allowed statuses: draft, published, archived.
 
 ## 9. Admin Categories
 
@@ -179,7 +180,7 @@ Admin required.
 - PATCH `/api/admin/categories/:id`
 - DELETE `/api/admin/categories/:id`
 
-Jangan menghapus kategori yang masih digunakan tanpa proses reassignment atau validasi.
+Do not delete a category still in use without a reassignment process or validation.
 
 ## 10. Admin Submission Moderation
 
@@ -190,7 +191,7 @@ Admin required.
 - POST `/api/admin/submissions/:id/approve`
 - POST `/api/admin/submissions/:id/reject`
 
-Approval harus dilakukan dalam transaction: buat/perbarui library, tetapkan kategori/tag, ubah submission status, dan tulis audit log.
+Approval must be performed in a transaction: create/update the library, assign categories/tags, change the submission status, and write an audit log.
 
 ## 11. Synchronization
 
@@ -200,9 +201,9 @@ Admin required:
 - GET `/api/admin/sync/runs`
 - GET `/api/admin/sync/runs/:id`
 
-Sync endpoint harus dilindungi rate limit dan lock/idempotency agar tidak menjalankan proses duplikat secara tidak terkendali.
+Sync endpoints must be rate-limit protected with lock/idempotency so duplicate processes do not run uncontrolled.
 
-Jika memakai Vercel Cron, endpoint cron harus memverifikasi secret sesuai mekanisme Vercel dan tidak boleh terbuka untuk publik.
+If Vercel Cron is used, the cron endpoint must verify the secret per the Vercel mechanism and must not be open to the public.
 
 ## 12. HTTP Status Codes
 
@@ -242,5 +243,5 @@ Jika memakai Vercel Cron, endpoint cron harus memverifikasi secret sesuai mekani
 - Non-admin cannot call admin routes.
 - Invalid filters and sort keys are rejected safely.
 - Pagination is bounded.
-- External API failure returns graceful partial data or service error.
+- External API failure returns graceful partial data or a service error.
 - Error payloads are consistent and do not expose internals.

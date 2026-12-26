@@ -1,12 +1,12 @@
 ---
 title: "LibraryJS — Database Schema Specification"
-description: "Skema Neon PostgreSQL, relasi data, indeks, dan pedoman migrasi database LibraryJS menggunakan Drizzle ORM."
+description: "Neon PostgreSQL schema, data relations, indexes, and database migration guidelines for LibraryJS using Drizzle ORM."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
 document_type: "technical"
 slug: "database-schema"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
@@ -15,20 +15,20 @@ tags:
 
 # LibraryJS — Database Schema Specification
 
-**Database:** Neon PostgreSQL  
-**ORM:** Drizzle ORM  
+**Database:** Neon PostgreSQL
+**ORM:** Drizzle ORM
 **Version:** 1.0.0
 
 ## 1. Design Principles
 
 - Relational model.
-- UUID primary keys untuk entitas utama.
-- `timestamptz` untuk waktu.
-- Foreign keys dan constraints untuk integritas.
-- Index pada kolom filter, lookup, dan relasi.
-- Pisahkan curated fields dari metadata eksternal bila sumber dan lifecycle berbeda.
-- Simpan timestamp sinkronisasi.
-- Jangan menyimpan secret provider di database tanpa kebutuhan dan proteksi khusus.
+- UUID primary keys for main entities.
+- `timestamptz` for time.
+- Foreign keys and constraints for integrity.
+- Indexes on filter columns, lookups, and relations.
+- Separate curated fields from external metadata when sources and lifecycles differ.
+- Store synchronization timestamps.
+- Do not store provider secrets in the database without need and special protection.
 
 ## 2. Tables
 
@@ -39,13 +39,13 @@ tags:
 | id | uuid | PK |
 | email | varchar(320) | unique, not null |
 | display_name | varchar(100) | nullable |
-| password_hash | text | nullable sesuai metode auth |
+| password_hash | text | nullable per auth method |
 | role | varchar(20) | user/admin, default user |
 | email_verified_at | timestamptz | nullable |
 | created_at | timestamptz | not null |
 | updated_at | timestamptz | not null |
 
-Role tidak boleh dapat diubah oleh endpoint profil biasa. Admin provisioning dilakukan secara terkontrol.
+Role must not be changeable by normal profile endpoints. Admin provisioning is done in a controlled manner.
 
 ### 2.2 sessions
 
@@ -58,7 +58,7 @@ Role tidak boleh dapat diubah oleh endpoint profil biasa. Admin provisioning dil
 | created_at | timestamptz | not null |
 | last_seen_at | timestamptz | nullable |
 
-Simpan hash token session, bukan token mentah, bila model session custom dipilih. Alternatif: gunakan session storage yang dikelola auth library.
+Store session token hashes, not raw tokens, if a custom session model is chosen. Alternative: use session storage managed by an auth library.
 
 ### 2.3 categories
 
@@ -68,7 +68,7 @@ Simpan hash token session, bukan token mentah, bila model session custom dipilih
 | name | varchar(100) | not null |
 | slug | varchar(120) | unique, not null |
 | description | varchar(500) | nullable |
-| icon | varchar(80) | nullable, nama icon Lucide yang di-allowlist |
+| icon | varchar(80) | nullable, allowlisted Lucide icon name |
 | sort_order | integer | default 0 |
 | is_active | boolean | default true |
 | created_at | timestamptz | not null |
@@ -97,7 +97,7 @@ Simpan hash token session, bukan token mentah, bila model session custom dipilih
 | updated_at | timestamptz | not null |
 | published_at | timestamptz | nullable |
 
-Validasi URL dilakukan di application layer. Status hanya dapat dipublikasikan oleh admin.
+URL validation is done at the application layer. Status can only be published by admins.
 
 ### 2.5 library_categories
 
@@ -144,7 +144,7 @@ Columns:
 | sync_error_code | varchar(80) | nullable |
 | updated_at | timestamptz | not null |
 
-External values must not be interpreted as live values. UI should expose freshness where relevant. Null means unavailable; zero means known zero.
+External values must not be interpreted as live values. The UI should expose freshness where relevant. `null` means unavailable; zero means known zero.
 
 ### 2.9 bookmarks
 
@@ -176,7 +176,7 @@ Composite primary key: `(user_id, library_id)`.
 | created_at | timestamptz | not null |
 | updated_at | timestamptz | not null |
 
-Admin note tidak ditampilkan ke publik. User hanya dapat melihat status dan informasi submission miliknya.
+Admin notes are not displayed publicly. Users can only view their own submission status and information.
 
 ### 2.11 sync_runs
 
@@ -204,16 +204,16 @@ Admin note tidak ditampilkan ke publik. User hanya dapat melihat status dan info
 | metadata | jsonb | nullable, sanitized |
 | created_at | timestamptz | not null |
 
-Jangan menyimpan password, token, session cookie, atau secret pada metadata.
+Do not store passwords, tokens, session cookies, or secrets in metadata.
 
 ## 3. Relationships
 
 - User 1:N Sessions.
 - User 1:N Submissions.
 - User 1:N Audit Logs.
-- User N:M Libraries melalui Bookmarks.
-- Library N:M Categories melalui Library Categories.
-- Library N:M Tags melalui Library Tags.
+- User N:M Libraries via Bookmarks.
+- Library N:M Categories via Library Categories.
+- Library N:M Tags via Library Tags.
 - Library 1:1 External Metadata.
 - Category 1:N Submissions (suggested category).
 - User 1:N reviewed Submissions.
@@ -224,7 +224,7 @@ Minimum:
 - `users(email)` unique.
 - `categories(slug)` unique.
 - `libraries(slug)` unique.
-- `libraries(npm_package_name)` unique partial index saat tidak null.
+- `libraries(npm_package_name)` unique partial index when not null.
 - `libraries(status, published_at)`.
 - `library_categories(category_id, library_id)`.
 - `library_tags(tag_id, library_id)`.
@@ -235,39 +235,39 @@ Minimum:
 - `sync_runs(provider, started_at)`.
 - `audit_logs(entity_type, entity_id, created_at)`.
 
-Tambahkan full-text/trigram index setelah pola search diuji dengan data realistis.
+Add full-text/trigram indexes after search patterns are tested with realistic data.
 
 ## 5. Constraints & Data Rules
 
-- Semua slug unik.
-- Package name dinormalisasi sebelum disimpan.
-- Library published wajib memiliki nama dan short description.
-- Submission hanya dapat direview admin.
-- Bookmark unik per user/library.
-- Foreign keys menggunakan delete behavior yang disengaja.
-- Penghapusan user tidak boleh tanpa sengaja menghapus audit trail yang dibutuhkan.
-- Timestamp disimpan dalam UTC.
-- Jangan menggunakan string kosong sebagai pengganti NULL untuk metadata yang tidak tersedia.
+- All slugs are unique.
+- Package names are normalized before storage.
+- Published libraries must have a name and short description.
+- Submissions can only be reviewed by admins.
+- Bookmarks are unique per user/library.
+- Foreign keys use deliberate delete behavior.
+- User deletion must not accidentally delete required audit trails.
+- Timestamps are stored in UTC.
+- Do not use empty strings as substitutes for NULL for unavailable metadata.
 
 ## 6. Migration Strategy
 
-- Schema didefinisikan di Drizzle.
-- Migration dibuat melalui tooling Drizzle.
-- Migration disimpan dan direview di repository.
-- Jalankan migration pada staging sebelum production.
-- Backup/restore plan harus tersedia sebelum migration destructive.
-- Hindari schema push langsung pada production.
+- Schema is defined in Drizzle.
+- Migrations are created via Drizzle tooling.
+- Migrations are stored and reviewed in the repository.
+- Run migrations on staging before production.
+- A backup/restore plan must be available before destructive migrations.
+- Avoid direct schema push on production.
 
 ## 7. Retention & Privacy
 
-- Session expired dibersihkan secara berkala.
-- Submission dan audit log mengikuti kebijakan retensi yang ditetapkan.
-- User deletion/anonymization mengikuti kebijakan privasi.
-- Jangan menyimpan data personal yang tidak diperlukan.
+- Expired sessions are cleaned up periodically.
+- Submissions and audit logs follow the established retention policy.
+- User deletion/anonymization follows the privacy policy.
+- Do not store unnecessary personal data.
 
 ## 8. Open Decisions
 
-- Auth library dan apakah tabel sessions dikelola library.
-- Apakah metadata version history memerlukan tabel terpisah pada MVP.
-- Retensi audit log.
-- Apakah library dapat memiliki lebih dari satu package npm.
+- Auth library and whether the sessions table is managed by the library.
+- Whether metadata version history needs a separate table in the MVP.
+- Audit log retention.
+- Whether a library can have more than one npm package.

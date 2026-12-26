@@ -1,303 +1,313 @@
 ---
 title: "LibraryJS — Product Requirements Document"
-description: "Persyaratan produk, tujuan, ruang lingkup MVP, kebutuhan pengguna, fitur, dan kriteria penerimaan LibraryJS."
+description: "Product requirements, goals, MVP scope, user needs, features, and acceptance criteria for LibraryJS."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
-document_type: "product"
+document_type: "product-requirements"
 slug: "product-requirements"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
-  - "product"
+  - "product-requirements"
 ---
 
 # LibraryJS — Product Requirements Document
 
-**Version:** 1.0.0  
-**Status:** Baseline Final for MVP Planning  
-**Product:** LibraryJS  
+**Version:** 1.0.0
+**Status:** Baseline Final for MVP Planning
 **Type:** JavaScript Library Directory
 
-## 1. Ringkasan Produk
+## 1. Product Summary
 
-LibraryJS adalah direktori terpusat untuk menemukan, menjelajahi, mengevaluasi, dan membandingkan library, framework, package, serta tools dalam ekosistem JavaScript.
+LibraryJS is a centralized directory for discovering, exploring, evaluating, and comparing libraries, frameworks, packages, and tools in the JavaScript ecosystem.
 
-Platform menggabungkan katalog terkurasi dengan metadata package yang dapat disinkronkan dari sumber publik. Pengunjung dapat menjelajahi katalog tanpa akun. Pengguna yang masuk dapat menyimpan bookmark dan mengajukan library baru.
+The platform combines a curated catalog with package metadata that can be synchronized from public sources. Visitors can browse the catalog without an account. Signed-in users can save bookmarks and submit new libraries.
 
-## 2. Masalah yang Diselesaikan
+## 2. Problem Being Solved
 
-Developer sering harus berpindah-pindah antara npm, GitHub, dokumentasi resmi, blog, dan daftar rekomendasi untuk mengevaluasi sebuah library. Informasi juga tersebar dan tidak selalu disajikan dengan struktur yang konsisten.
+Developers often move back and forth between npm, GitHub, official documentation, blogs, and recommendation lists to evaluate a library. Information is also scattered and not always presented with consistent structure.
 
-LibraryJS menyediakan:
-- Satu tempat untuk discovery library.
-- Kategori dan filter yang konsisten.
-- Halaman detail dengan tautan sumber resmi.
-- Informasi teknis yang dapat dibandingkan.
-- Bookmark dan submission komunitas dengan moderasi.
+LibraryJS provides:
 
-## 3. Visi dan Tujuan
+- A single place for library discovery.
+- Consistent categories and filters.
+- A consistent detail page with links to official sources.
+- Comparable technical information.
+- Community bookmarks and submissions with moderation.
 
-### Visi
-Menjadi direktori JavaScript yang mudah digunakan, informatif, dan dapat dipercaya.
+## 3. Vision and Goals
 
-### Tujuan MVP
-1. Pengunjung dapat menemukan library melalui search, kategori, dan filter.
-2. Setiap library memiliki halaman detail yang konsisten.
-3. Informasi package dan repository memiliki sumber data yang jelas.
-4. Pengguna dapat membuat akun dan menyimpan bookmark.
-5. Pengguna dapat mengajukan library untuk ditinjau admin.
-6. Admin dapat mengelola library, kategori, dan submission.
-7. Aplikasi dapat di-deploy pada Vercel dengan Neon PostgreSQL.
+### Vision
+Become a JavaScript directory that is easy to use, informative, and trustworthy.
 
-### Bukan tujuan MVP
-- Menjadi package registry atau hosting package.
-- Menjalankan atau menginstal package dari browser.
-- Menyediakan forum, chat, atau social feed.
-- Menjual package atau memproses pembayaran.
-- Memberikan skor kualitas otomatis yang tidak transparan.
-- Menyimpan seluruh dokumentasi pihak ketiga secara lokal.
+### MVP Goals
+1. Visitors can find libraries through search, categories, and filters.
+2. Every library has a consistent detail page.
+3. Package and repository information has a clear data source.
+4. Users can create an account and save bookmarks.
+5. Users can submit a library for admin review.
+6. Admins can manage libraries, categories, and submissions.
+7. The application can be deployed on Vercel with Neon PostgreSQL.
 
-## 4. Target Pengguna
+### Non-goals for MVP
 
-### 4.1 Developer pemula
-Membutuhkan penjelasan singkat, kategori, dokumentasi, dan petunjuk instalasi.
+- Being a package registry or hosting packages.
+- Running or installing packages from the browser.
+- Providing forums, chat, or social feeds.
+- Selling packages or processing payments.
+- Providing opaque automatic quality scores.
+- Storing full third-party documentation locally.
 
-### 4.2 Developer berpengalaman
-Membutuhkan metadata package, kompatibilitas, lisensi, aktivitas repository, dan alternatif.
+## 4. Target Users
 
-### 4.3 Maintainer atau kontributor
-Membutuhkan jalur untuk mengajukan atau memperbarui informasi library.
+### 4.1 Beginner developers
+Need brief explanations, categories, documentation, and installation guidance.
 
-### 4.4 Administrator
-Mengelola kualitas katalog, kategori, submission, dan sinkronisasi metadata.
+### 4.2 Experienced developers
+Need package metadata, compatibility, licenses, repository activity, and alternatives.
 
-## 5. Prinsip Produk
+### 4.3 Maintainers or contributors
+Need a path to submit or update library information.
 
-- Accuracy over quantity: informasi akurat lebih penting daripada jumlah entri.
-- Source transparency: metadata eksternal menunjukkan asal dan waktu sinkronisasi.
-- Public discovery: browsing tidak memerlukan akun.
-- Human curation: sinkronisasi otomatis tidak otomatis berarti publikasi.
-- Graceful degradation: kegagalan sumber eksternal tidak boleh merusak katalog.
-- No fabricated data: data yang tidak tersedia ditampilkan sebagai tidak tersedia.
+### 4.4 Administrators
+Manage catalog quality, categories, submissions, and metadata synchronization.
 
-## 6. Ruang Lingkup MVP
+## 5. Product Principles
+
+- Accuracy over quantity: accurate information matters more than entry count.
+- Source transparency: external metadata shows source and sync time.
+- Public discovery: browsing does not require an account.
+- Human curation: automatic synchronization does not automatically mean publication.
+- Graceful degradation: external source failure must not break the catalog.
+- No fabricated data: unavailable data is displayed as unavailable.
+
+## 6. MVP Scope
 
 ### 6.1 Public Catalog
+
 - Homepage.
-- Explore seluruh library.
-- Pencarian berdasarkan nama, package, deskripsi, tag, dan kategori.
-- Filter kategori dan lisensi; filter lain hanya jika data tersedia.
-- Sorting relevansi, nama, tanggal ditambahkan, update, GitHub stars, dan npm downloads jika tersedia.
+- Explore all libraries.
+- Search by name, package, description, tag, and category.
+- Category and license filters; other filters only if data is available.
+- Sorting by relevance, name, date added, updated, GitHub stars, and npm downloads if available.
 - Pagination.
-- Halaman kategori dan detail kategori.
-- Halaman detail library.
-- Tautan npm, GitHub, website, dan dokumentasi resmi.
-- Perintah instalasi package manager yang didukung dan tervalidasi.
+- Category pages and category detail.
+- Library detail page.
+- Links to npm, GitHub, website, and official documentation.
+- Validated installation commands for supported package managers.
 
 ### 6.2 User Account
-- Registrasi dan login email.
-- Logout.
-- Profil dasar.
-- Bookmark dan hapus bookmark.
-- Submission library.
-- Riwayat status submission milik sendiri.
 
-Metode autentikasi harus memakai mekanisme session yang aman, password hashing yang kuat jika password lokal digunakan, CSRF protection bila relevan, dan rate limiting. Jangan menyimpan password dalam bentuk plaintext.
+- Email registration and login.
+- Logout.
+- Basic profile.
+- Bookmarks and bookmark removal.
+- Library submission.
+- Own submission status history.
+
+The authentication method must use a secure session mechanism, strong password hashing if local passwords are used, CSRF protection where relevant, and rate limiting. Never store passwords in plaintext.
 
 ### 6.3 Compare
-- Pilih library untuk dibandingkan.
-- Tampilkan metadata yang tersedia.
-- Maksimal 4 library dalam satu perbandingan pada MVP.
-- Field yang tidak tersedia ditandai “Tidak tersedia”.
-- Tidak membuat ranking atau skor otomatis.
+
+- Select libraries to compare.
+- Display available metadata.
+- Maximum 4 libraries per comparison in the MVP.
+- Unavailable fields are marked "Not available".
+- No automatic rankings or scores.
 
 ### 6.4 Admin
+
 - Admin dashboard.
-- CRUD library.
-- CRUD kategori.
-- Moderasi submission: pending, approved, rejected.
-- Menjalankan sinkronisasi metadata.
-- Melihat status sinkronisasi terakhir dan error ringkas.
-- Audit log untuk tindakan administratif penting.
+- Library CRUD.
+- Category CRUD.
+- Submission moderation: pending, approved, rejected.
+- Running metadata synchronization.
+- Viewing last sync status and brief errors.
+- Audit log for important administrative actions.
 
 ### 6.5 System
-- Dark, light, dan system theme.
-- Responsive layout.
-- Loading, empty, error, dan partial-data states.
-- SEO metadata untuk halaman publik.
-- Sitemap dan robots configuration.
-- Basic analytics yang menghormati privasi dan mematuhi kebijakan yang dipilih.
 
-## 7. Fitur Pasca-MVP
+- Dark, light, and system theme.
+- Responsive layout.
+- Loading, empty, error, and partial-data states.
+- SEO metadata for public pages.
+- Sitemap and robots configuration.
+- Basic analytics that respects privacy and complies with the chosen policy.
+
+## 7. Post-MVP Features
 
 - Advanced search.
-- Tag management lanjutan.
-- Collection publik.
-- Notifikasi perubahan versi.
-- Rekomendasi alternatif berbasis metadata.
+- Advanced tag management.
+- Public collections.
+- Version change notifications.
+- Alternative recommendations based on metadata.
 - Multi-language UI.
-- Community edits dengan review.
-- Import/export daftar library.
-- Saved comparison.
-- API publik dengan rate limits.
+- Community edits with review.
+- Library list import/export.
+- Saved comparisons.
+- Public API with rate limits.
 
-Fitur pasca-MVP tidak boleh menghambat rilis katalog inti.
+Post-MVP features must not block the core catalog release.
 
 ## 8. User Journeys
 
-### Journey A — Menemukan library
-1. Pengunjung membuka homepage.
-2. Memasukkan kata kunci atau memilih kategori.
-3. Melihat hasil.
-4. Menggunakan filter/sorting.
-5. Membuka detail library.
-6. Mengikuti tautan resmi atau menyalin perintah instalasi.
+### Journey A — Finding a library
+
+1. Visitor opens the homepage.
+2. Enters a keyword or selects a category.
+3. Sees results.
+4. Uses filters/sorting.
+5. Opens library detail.
+6. Follows official links or copies the install command.
 
 ### Journey B — Bookmark
-1. Pengunjung menekan bookmark.
-2. Jika belum login, aplikasi meminta login.
-3. Setelah login, library disimpan.
-4. Pengguna membuka halaman Bookmarks dan menghapus bookmark bila perlu.
+
+1. Visitor presses bookmark.
+2. If not logged in, the app prompts login.
+3. After login, the library is saved.
+4. User opens the Bookmarks page and removes a bookmark if needed.
 
 ### Journey C — Submit library
-1. Pengguna login.
-2. Mengisi form submission.
-3. Sistem memvalidasi URL dan input.
-4. Submission disimpan dengan status pending.
-5. Admin meninjau.
-6. Pengguna dapat melihat status submission.
 
-### Journey D — Admin mempublikasikan library
-1. Admin login dan lolos pemeriksaan role.
-2. Admin membuka submission pending atau membuat entri baru.
-3. Memeriksa sumber dan metadata.
-4. Mengedit data yang diperlukan.
-5. Mempublikasikan atau menolak.
-6. Perubahan tercatat pada audit log.
+1. User logs in.
+2. Fills the submission form.
+3. System validates URLs and input.
+4. Submission is saved with pending status.
+5. Admin reviews.
+6. User can see submission status.
 
-## 9. Persyaratan Fungsional
+### Journey D — Admin publishes a library
 
-| ID | Persyaratan | Prioritas |
+1. Admin logs in and passes the role check.
+2. Admin opens a pending submission or creates a new entry.
+3. Checks sources and metadata.
+4. Edits data as needed.
+5. Publishes or rejects.
+6. Changes are recorded in the audit log.
+
+## 9. Functional Requirements
+
+| ID | Requirement | Priority |
 |---|---|---|
-| FR-001 | Pengunjung dapat melihat homepage | Must |
-| FR-002 | Pengunjung dapat menelusuri katalog | Must |
-| FR-003 | Pengunjung dapat mencari library | Must |
-| FR-004 | Pengunjung dapat memfilter dan mengurutkan hasil | Must |
-| FR-005 | Setiap library memiliki halaman detail | Must |
-| FR-006 | Kategori dapat dibuka dan difilter | Must |
-| FR-007 | Perintah instalasi dapat disalin | Must |
-| FR-008 | Pengguna dapat mendaftar dan login | Must |
-| FR-009 | Pengguna dapat mengelola bookmark | Must |
-| FR-010 | Pengguna dapat mengirim submission | Must |
-| FR-011 | Admin dapat mengelola library | Must |
-| FR-012 | Admin dapat mengelola kategori | Must |
-| FR-013 | Admin dapat memoderasi submission | Must |
-| FR-014 | Metadata eksternal dapat disinkronkan | Must |
-| FR-015 | Pengunjung dapat membandingkan library | Should |
-| FR-016 | Theme preference dapat diubah | Must |
-| FR-017 | UI responsif pada mobile dan desktop | Must |
-| FR-018 | Halaman publik menyediakan SEO metadata | Should |
-| FR-019 | Admin action tercatat di audit log | Must |
-| FR-020 | Sistem membedakan data kosong dan data nol | Must |
+| FR-001 | Visitors can view the homepage | Must |
+| FR-002 | Visitors can browse the catalog | Must |
+| FR-003 | Visitors can search libraries | Must |
+| FR-004 | Visitors can filter and sort results | Must |
+| FR-005 | Every library has a detail page | Must |
+| FR-006 | Categories can be opened and filtered | Must |
+| FR-007 | Install command can be copied | Must |
+| FR-008 | Users can register and log in | Must |
+| FR-009 | Users can manage bookmarks | Must |
+| FR-010 | Users can submit a library | Must |
+| FR-011 | Admin can manage libraries | Must |
+| FR-012 | Admin can manage categories | Must |
+| FR-013 | Admin can moderate submissions | Must |
+| FR-014 | External metadata can be synchronized | Must |
+| FR-015 | Visitors can compare libraries | Should |
+| FR-016 | Theme preference can be changed | Must |
+| FR-017 | Responsive UI on mobile and desktop | Must |
+| FR-018 | Public pages provide SEO metadata | Should |
+| FR-019 | Admin actions are recorded in the audit log | Must |
+| FR-020 | System distinguishes empty data from zero data | Must |
 
-## 10. Persyaratan Non-Fungsional
+## 10. Non-Functional Requirements
 
-- Security: akses admin selalu diverifikasi di server.
-- Performance: halaman katalog harus tetap responsif dengan pagination dan query terindeks.
-- Reliability: kegagalan npm/GitHub API tidak boleh membuat halaman detail gagal total.
-- Accessibility: target WCAG 2.2 AA.
-- Maintainability: komponen dan service dipisah berdasarkan tanggung jawab.
-- Responsive: mendukung viewport mulai 320px.
-- Data integrity: unique constraint untuk slug dan package identifier yang dinormalisasi.
-- Observability: error server dicatat tanpa membocorkan secret atau data sensitif.
-- SEO: halaman publik memiliki title, description, canonical URL, dan metadata yang sesuai.
+- Security: admin access is always verified on the server.
+- Performance: catalog pages must remain responsive with pagination and indexed queries.
+- Reliability: npm/GitHub API failure must not cause detail pages to fail completely.
+- Accessibility: WCAG 2.2 AA target.
+- Maintainability: components and services are separated by responsibility.
+- Responsive: supports viewports starting at 320px.
+- Data integrity: unique constraints for slugs and normalized package identifiers.
+- Observability: server errors are logged without leaking secrets or sensitive data.
+- SEO: public pages have title, description, canonical URL, and appropriate metadata.
 
-## 11. Konten dan Metadata Library
+## 11. Content and Library Metadata
 
-Field utama:
-- Nama.
+Key fields:
+- Name.
 - Slug.
-- Deskripsi singkat.
-- Deskripsi panjang opsional.
-- npm package name opsional.
-- Website resmi.
+- Short description.
+- Optional long description.
+- Optional npm package name.
+- Official website.
 - Repository URL.
 - Documentation URL.
-- Kategori.
+- Categories.
 - Tags.
 - License.
 - Latest version.
-- Framework compatibility jika terverifikasi.
-- Status publikasi.
-- Sumber data.
-- Waktu verifikasi dan sinkronisasi.
+- Framework compatibility if verified.
+- Publication status.
+- Data source.
+- Verification and synchronization time.
 
-GitHub stars, npm downloads, dan versi harus memiliki timestamp sinkronisasi. Nilai yang tidak diketahui tidak boleh diisi dengan angka perkiraan.
+GitHub stars, npm downloads, and versions must have synchronization timestamps. Unknown values must not be filled with estimates.
 
-## 12. Peran dan Hak Akses
+## 12. Roles and Permissions
 
-| Aksi | Visitor | User | Admin |
+| Action | Visitor | User | Admin |
 |---|---:|---:|---:|
-| Browse katalog | Ya | Ya | Ya |
-| Search/filter | Ya | Ya | Ya |
-| Compare | Ya | Ya | Ya |
-| Bookmark | Tidak | Ya | Ya |
-| Submit library | Tidak | Ya | Ya |
-| Kelola library | Tidak | Tidak | Ya |
-| Kelola kategori | Tidak | Tidak | Ya |
-| Moderasi submission | Tidak | Tidak | Ya |
-| Sinkronisasi metadata | Tidak | Tidak | Ya |
+| Browse catalog | Yes | Yes | Yes |
+| Search/filter | Yes | Yes | Yes |
+| Compare | Yes | Yes | Yes |
+| Bookmark | No | Yes | Yes |
+| Submit library | No | Yes | Yes |
+| Manage libraries | No | No | Yes |
+| Manage categories | No | No | Yes |
+| Moderate submissions | No | No | Yes |
+| Metadata sync | No | No | Yes |
 
-Role admin tidak boleh dapat diberikan melalui registrasi publik. Provisioning admin dilakukan melalui prosedur server-side yang aman.
+Admin roles cannot be granted via public registration. Admin provisioning is performed via secure server-side procedures.
 
 ## 13. Success Metrics
 
-Metrik awal yang dapat dievaluasi:
+Initial evaluation metrics:
 - Search-to-detail click-through rate.
-- Persentase pencarian yang menghasilkan hasil relevan.
-- Jumlah library dengan sumber resmi terverifikasi.
-- Submission yang berhasil diproses.
-- Error rate endpoint katalog.
-- Waktu respons API persentil ke-95.
-- Kegagalan sinkronisasi metadata.
+- Percentage of searches returning relevant results.
+- Number of libraries with verified official sources.
+- Successfully processed submissions.
+- Catalog endpoint error rate.
+- 95th percentile API response time.
+- Metadata synchronization failures.
 
-Tetapkan target numerik setelah baseline penggunaan tersedia.
+Set numerical targets once baseline usage data is available.
 
-## 14. Acceptance Criteria MVP
+## 14. MVP Acceptance Criteria
 
-MVP dapat diterima apabila:
-1. Pengunjung dapat mencari, memfilter, dan membuka detail library.
-2. Katalog tidak memerlukan login.
-3. Data yang tidak tersedia ditangani secara eksplisit.
-4. Pengguna dapat login, bookmark, dan submit library.
-5. Submission tidak dipublikasikan tanpa moderasi.
-6. Admin dapat mengelola katalog dan kategori.
-7. Sinkronisasi metadata dapat dijalankan dan statusnya terlihat.
-8. Endpoint terlindungi dari akses tanpa izin.
-9. Tema dan layout responsif bekerja.
-10. Automated tests untuk alur inti lulus.
-11. Deployment production terhubung ke Neon dan tidak mengekspos secret.
+MVP is accepted when:
+1. Visitors can search, filter, and open library details.
+2. The catalog does not require login.
+3. Unavailable data is handled explicitly.
+4. Users can log in, bookmark, and submit libraries.
+5. Submissions are not published without moderation.
+6. Admins can manage the catalog and categories.
+7. Metadata synchronization can be run and status is visible.
+8. Endpoints are protected against unauthorized access.
+9. Themes and responsive layouts work.
+10. Automated tests for core flows pass.
+11. Production deployment connects to Neon and does not expose secrets.
 
-## 15. Risiko dan Mitigasi
+## 15. Risks and Mitigations
 
-| Risiko | Mitigasi |
+| Risk | Mitigation |
 |---|---|
-| API eksternal rate limit | Cache, backoff, sinkronisasi terjadwal/manual |
-| Metadata tidak akurat | Sumber data dan timestamp, verifikasi admin |
-| Package tidak terawat | Tampilkan data aktivitas, jangan memberi label tanpa bukti |
-| Spam submission | Rate limit, validasi, moderasi |
-| Admin privilege escalation | Role check server-side, audit log |
-| Search lambat | Index, pagination, query optimization |
-| Data eksternal hilang | Simpan snapshot metadata penting dan status sync |
+| External API rate limit | Caching, backoff, scheduled/manual sync |
+| Inaccurate metadata | Data source and timestamps, admin verification |
+| Unmaintained packages | Display activity data, do not label without proof |
+| Spam submissions | Rate limiting, validation, moderation |
+| Admin privilege escalation | Server-side role checks, audit logs |
+| Slow search | Indexes, pagination, query optimization |
+| External data loss | Save snapshots of important metadata and sync status |
 
-## 16. Asumsi yang Perlu Dikonfirmasi Sebelum Production
+## 16. Assumptions to Confirm Before Production
 
-- Domain dan brand assets final.
-- Provider email/SMTP untuk verifikasi dan reset password.
-- Kebijakan privasi dan retensi data.
-- Batas rate limit untuk API publik.
-- Apakah login email memakai password atau passwordless.
-- Apakah submission wajib memiliki npm package.
-- Jadwal sinkronisasi otomatis dan batas API eksternal.
+- Final domain and brand assets.
+- Email/SMTP provider for verification and password reset.
+- Privacy policy and data retention rules.
+- Rate limits for public APIs.
+- Whether email login uses passwords or is passwordless.
+- Whether submissions require an npm package.
+- Automated sync schedule and external API limits.

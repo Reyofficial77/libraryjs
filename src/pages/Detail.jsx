@@ -32,7 +32,7 @@ export function Detail() {
   if (loading) {
     return (
       <div className="max-w-5xl mx-auto px-4 py-16 text-center text-slate-500">
-        Memuat detail pustaka dari database...
+        Loading library details from database...
       </div>
     )
   }
@@ -40,10 +40,10 @@ export function Detail() {
   if (error || !library) {
     return (
       <div className="max-w-4xl mx-auto px-4 py-16 text-center space-y-4">
-        <h1 className="text-2xl font-bold text-slate-900">Pustaka Tidak Ditemukan</h1>
-        <p className="text-slate-600 text-sm">Pustaka yang Anda cari tidak ada dalam direktori LibraryJS.</p>
+        <h1 className="text-2xl font-bold text-slate-900">Library Not Found</h1>
+        <p className="text-slate-600 text-sm">The library you are looking for does not exist in the LibraryJS directory.</p>
         <Link to="/explore" className="inline-block px-4 py-2 bg-electric-600 text-white rounded-sm text-sm font-medium">
-          Kembali ke Katalog
+          Back to Catalog
         </Link>
       </div>
     )
@@ -65,7 +65,7 @@ export function Detail() {
       {/* Back button */}
       <Link to="/explore" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-electric-600 font-medium">
         <ArrowLeft className="w-4 h-4" />
-        <span>Kembali ke Eksplorasi</span>
+        <span>Back to Exploration</span>
       </Link>
 
       {/* Header Info */}
@@ -111,7 +111,7 @@ export function Detail() {
 
         {/* Install Box */}
         <div className="space-y-2 pt-4 border-t border-slate-100">
-          <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Cara Instalasi</label>
+          <label className="text-xs font-semibold text-slate-700 uppercase tracking-wider">Installation</label>
           <div className="flex items-center justify-between bg-slate-900 text-slate-100 px-4 py-3 rounded-sm font-mono text-sm">
             <span className="text-electric-400">$ {installCommand}</span>
             <button
@@ -119,7 +119,7 @@ export function Detail() {
               className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs rounded text-slate-200 flex items-center gap-1.5 transition-colors"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span>{copied ? 'Disalin!' : 'Salin'}</span>
+              <span>{copied ? 'Copied!' : 'Copy'}</span>
             </button>
           </div>
         </div>
@@ -129,7 +129,7 @@ export function Detail() {
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div className="md:col-span-2 space-y-6">
           <div className="bg-white border border-slate-200 rounded-sm p-6 space-y-4">
-            <h2 className="text-lg font-bold text-slate-900">Tentang {library.name}</h2>
+            <h2 className="text-lg font-bold text-slate-900">About {library.name}</h2>
             <p className="text-sm text-slate-600 leading-relaxed">
               {library.description || library.shortDescription}
             </p>
@@ -152,27 +152,27 @@ export function Detail() {
         {/* Sidebar Metadata */}
         <div className="space-y-6">
           <div className="bg-white border border-slate-200 rounded-sm p-6 space-y-4">
-            <h2 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Metrik & Info</h2>
+            <h2 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Metrics & Info</h2>
             <ul className="space-y-3 text-sm text-slate-600">
               <li className="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span className="flex items-center gap-2"><Star className="w-4 h-4 text-amber-500 fill-amber-500" /> Bintang GitHub</span>
-                <span className="font-mono font-semibold text-slate-900">{stars != null ? stars.toLocaleString() : 'Tidak tersedia'}</span>
+                <span className="flex items-center gap-2"><Star className="w-4 h-4 text-amber-500 fill-amber-500" /> GitHub Stars</span>
+                <span className="font-mono font-semibold text-slate-900">{stars != null ? stars.toLocaleString() : 'N/A'}</span>
               </li>
               <li className="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span className="flex items-center gap-2"><Download className="w-4 h-4 text-electric-600" /> Download npm</span>
-                <span className="font-mono font-semibold text-slate-900">{downloads != null ? downloads.toLocaleString() : 'Tidak tersedia'}</span>
+                <span className="flex items-center gap-2"><Download className="w-4 h-4 text-electric-600" /> npm Downloads</span>
+                <span className="font-mono font-semibold text-slate-900">{downloads != null ? downloads.toLocaleString() : 'N/A'}</span>
               </li>
               <li className="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-600" /> Lisensi</span>
-                <span className="font-mono font-semibold text-slate-900">{library.license || 'Tidak tersedia'}</span>
+                <span className="flex items-center gap-2"><ShieldCheck className="w-4 h-4 text-emerald-600" /> License</span>
+                <span className="font-mono font-semibold text-slate-900">{library.license || 'N/A'}</span>
               </li>
               <li className="flex items-center justify-between pb-2 border-b border-slate-100">
-                <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-slate-400" /> Sinkronisasi Terakhir</span>
-                <span className="font-mono text-xs text-slate-700">{ext.syncedAt ? new Date(ext.syncedAt).toLocaleDateString('id-ID') : 'Belum tersedia'}</span>
+                <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-slate-400" /> Last Synced</span>
+                <span className="font-mono text-xs text-slate-700">{ext.syncedAt ? new Date(ext.syncedAt).toLocaleDateString('en-US') : 'Not yet available'}</span>
               </li>
               <li className="flex items-center justify-between">
-                <span className="flex items-center gap-2"><User className="w-4 h-4 text-slate-400" /> Paket npm</span>
-                <code className="text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 font-mono text-slate-800">{library.npmPackageName || 'Tidak tersedia'}</code>
+                <span className="flex items-center gap-2"><User className="w-4 h-4 text-slate-400" /> npm Package</span>
+                <code className="text-xs bg-slate-50 px-1.5 py-0.5 rounded border border-slate-200 font-mono text-slate-800">{library.npmPackageName || 'N/A'}</code>
               </li>
             </ul>
           </div>

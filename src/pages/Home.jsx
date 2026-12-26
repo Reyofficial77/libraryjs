@@ -39,27 +39,27 @@ export function Home() {
         <div className="max-w-4xl mx-auto space-y-6">
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-electric-50 text-electric-700 text-xs font-medium rounded-sm border border-electric-100">
             <Zap className="w-3.5 h-3.5" />
-            <span>Direktori Ekosistem JavaScript v1.0</span>
+            <span>JavaScript Ecosystem Directory v1.0</span>
           </div>
           <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
-            Temukan Pustaka & Tool JavaScript <span className="text-electric-600">Terbaik</span> untuk Proyek Anda
+            Discover the Best JavaScript Libraries & <span className="text-electric-600">Tools</span> for Your Project
           </h1>
           <p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto">
-            Kurasi pustaka, framework, state management, dan utilitas open-source terverifikasi untuk developer modern.
+            Curated, verified open-source libraries, frameworks, state management, and utilities for modern developers.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
             <Link
               to="/explore"
               className="px-6 py-3 bg-electric-600 text-white font-medium rounded-sm hover:bg-electric-700 transition-colors flex items-center gap-2"
             >
-              <span>Jelajahi Katalog</span>
+              <span>Explore Catalog</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
               to="/submit"
               className="px-6 py-3 bg-white text-slate-700 font-medium border border-slate-300 rounded-sm hover:bg-slate-50 transition-colors"
             >
-              Kirim Library
+              Submit Library
             </Link>
           </div>
         </div>
@@ -70,10 +70,10 @@ export function Home() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <Layers className="w-5 h-5 text-electric-600" />
-            <span>Kategori Populer</span>
+            <span>Popular Categories</span>
           </h2>
           <Link to="/explore" className="text-sm font-medium text-electric-600 hover:underline">
-            Lihat Semua &rarr;
+            View All &rarr;
           </Link>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
@@ -89,7 +89,7 @@ export function Home() {
                 </h3>
               </div>
               <span className="text-xs text-slate-500 font-mono">
-                {cat.count || 0} Pustaka
+                {cat.count || 0} Libraries
               </span>
             </button>
           ))}
@@ -101,14 +101,14 @@ export function Home() {
         <div className="flex items-center justify-between mb-6">
           <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
             <ShieldCheck className="w-5 h-5 text-electric-600" />
-            <span>Pustaka Terbaru & Unggulan</span>
+            <span>Featured & Recent Libraries</span>
           </h2>
           <Link to="/explore" className="text-sm font-medium text-electric-600 hover:underline">
-            Eksplorasi Lengkap &rarr;
+            Full Exploration &rarr;
           </Link>
         </div>
         {loading ? (
-          <div className="text-center py-12 text-slate-500">Memuat data dari database...</div>
+          <div className="text-center py-12 text-slate-500">Loading data from database...</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {featuredLibraries.map((lib) => (
@@ -140,7 +140,7 @@ export function Home() {
                     </span>
                     <span className="flex items-center gap-1">
                       <Download className="w-3.5 h-3.5 text-slate-400" />
-                      {lib.npmDownloads ? `${lib.npmDownloads.toLocaleString()}/bln` : 'N/A'}
+                      {lib.npmDownloads ? `${lib.npmDownloads.toLocaleString()}/mo` : 'N/A'}
                     </span>
                   </div>
                   <div className="flex items-center justify-between pt-2">
@@ -151,7 +151,7 @@ export function Home() {
                       to={`/library/${lib.slug}`}
                       className="text-xs font-medium text-electric-600 hover:underline"
                     >
-                      Detail &rarr;
+                      Details &rarr;
                     </Link>
                   </div>
                 </div>

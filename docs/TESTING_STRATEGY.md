@@ -1,12 +1,12 @@
 ---
 title: "LibraryJS — Testing Strategy"
-description: "Strategi pengujian fungsional, integrasi, keamanan, aksesibilitas, performa, dan deployment LibraryJS."
+description: "Functional, integration, security, accessibility, performance, and deployment testing strategy for LibraryJS."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
 document_type: "quality-assurance"
 slug: "testing-strategy"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
@@ -109,7 +109,7 @@ Use Playwright:
 - Open redirect.
 - Unsafe URL schemes.
 
-Admin authorization must be tested at API level, not only by hiding UI elements.
+Admin authorization must be tested at the API level, not only by hiding UI elements.
 
 ## 5. Accessibility Testing
 

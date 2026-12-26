@@ -1,12 +1,12 @@
 ---
 title: "LibraryJS — Implementation Plan"
-description: "Rencana implementasi bertahap, milestone, dependensi, dan kriteria penyelesaian pengembangan LibraryJS."
+description: "Staged implementation, milestones, dependencies, and definition of done for LibraryJS development."
 version: "1.0.0"
 status: "final"
 product: "LibraryJS"
 document_type: "project-management"
 slug: "implementation-plan"
-language: "id"
+language: "en"
 last_updated: "2026-12-26"
 tags:
   - "libraryjs"
@@ -15,7 +15,7 @@ tags:
 
 # LibraryJS — Implementation Plan
 
-**Version:** 1.0.0  
+**Version:** 1.0.0
 **Approach:** Milestone-based implementation
 
 ## 1. Delivery Principles
@@ -31,6 +31,7 @@ tags:
 ## 2. Milestones
 
 ### Milestone 0 — Repository Bootstrap
+
 Tasks:
 - Create React + Vite JavaScript project.
 - Configure Tailwind CSS.
@@ -47,6 +48,7 @@ Acceptance:
 - No secrets committed.
 
 ### Milestone 1 — Design System
+
 Tasks:
 - Implement color tokens and themes.
 - Typography and spacing.
@@ -60,6 +62,7 @@ Acceptance:
 - Responsive behavior verified.
 
 ### Milestone 2 — Database Foundation
+
 Tasks:
 - Configure Neon.
 - Configure Drizzle.
@@ -73,6 +76,7 @@ Acceptance:
 - Production secrets remain server-side.
 
 ### Milestone 3 — Public Catalog
+
 Tasks:
 - Homepage.
 - Explore listing.
@@ -89,6 +93,7 @@ Acceptance:
 - Empty/error states are complete.
 
 ### Milestone 4 — External Metadata
+
 Tasks:
 - npm metadata integration.
 - GitHub metadata integration.
@@ -103,6 +108,7 @@ Acceptance:
 - No fabricated values.
 
 ### Milestone 5 — Authentication & User Features
+
 Tasks:
 - Select and configure auth solution.
 - Registration/login/logout.
@@ -117,6 +123,7 @@ Acceptance:
 - Auth rate limits and error handling work.
 
 ### Milestone 6 — Admin
+
 Tasks:
 - Admin route protection.
 - Admin overview.
@@ -131,11 +138,11 @@ Acceptance:
 - Submission approval is transactional.
 
 ### Milestone 7 — Compare & SEO
+
 Tasks:
 - Compare selector and table.
 - SEO metadata.
 - Sitemap and robots.
-- Open Graph.
 - Evaluate prerender/SSR strategy for important public pages.
 
 Acceptance:
@@ -144,6 +151,7 @@ Acceptance:
 - Admin/account pages are not indexed.
 
 ### Milestone 8 — QA & Production Release
+
 Tasks:
 - Unit, integration, E2E, accessibility tests.
 - Security review.

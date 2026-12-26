@@ -11,8 +11,23 @@
   }
 }
 
-/* Enforce minimalist borders and zero shadow/gradient user preference */
+/* Enforce minimalist borders and zero shadow/gradient user preference, plus smooth functional transitions */
 * {
   box-shadow: none !important;
   background-image: none !important;
+}
+
+@layer utilities {
+  .transition-interactive {
+    transition: color 120ms ease, background-color 120ms ease, border-color 120ms ease, transform 120ms ease;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

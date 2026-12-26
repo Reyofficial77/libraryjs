@@ -47,6 +47,25 @@ export default {
         DEFAULT: '4px',
         md: '4px',
         lg: '8px',
+      },
+      keyframes: {
+        'fade-in-up': {
+          '0%': { opacity: '0', transform: 'translateY(4px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'slide-down': {
+          '0%': { opacity: '0', transform: 'translateY(-4px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        'pulse-soft': {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.4' },
+        },
+      },
+      animation: {
+        'fade-in-up': 'fade-in-up 180ms ease-out both',
+        'slide-down': 'slide-down 150ms ease-out both',
+        'pulse-soft': 'pulse-soft 1.5s ease-in-out infinite',
       }
     },
   },

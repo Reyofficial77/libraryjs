@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { Search, BookOpen, PlusCircle, Menu, X, GitBranch } from 'lucide-react'
+import { motion, AnimatePresence } from 'motion/react'
+import { Search, BookOpen, LayoutDashboard, Menu, X, GitBranch } from 'lucide-react'
 
 export function Navbar() {
   const [searchQuery, setSearchQuery] = useState('')
@@ -35,7 +36,7 @@ export function Navbar() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search libraries, frameworks, JavaScript tools..."
-            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-sm focus:outline-none focus:border-electric-600"
+            className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-sm focus:outline-none focus:border-electric-600 transition-colors"
           />
         </form>
 
@@ -45,9 +46,9 @@ export function Navbar() {
             <BookOpen className="w-4 h-4" />
             <span>Explore</span>
           </Link>
-          <Link to="/submit" className="hover:text-electric-600 transition-colors flex items-center gap-1.5">
-            <PlusCircle className="w-4 h-4" />
-            <span>Submit Library</span>
+          <Link to="/dashboard" className="hover:text-electric-600 transition-colors flex items-center gap-1.5">
+            <LayoutDashboard className="w-4 h-4" />
+            <span>Dashboard</span>
           </Link>
           <a
             href="https://github.com"
@@ -63,46 +64,55 @@ export function Navbar() {
         {/* Mobile menu button */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 text-slate-700 hover:text-electric-600"
+          className="md:hidden p-2 text-slate-700 hover:text-electric-600 transition-colors"
           aria-label="Toggle menu"
+          aria-expanded={mobileMenuOpen}
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
       {/* Mobile menu */}
-      {mobileMenuOpen && (
-        <div className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-3">
-          <form onSubmit={handleSearch} className="relative">
-            <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search libraries..."
-              className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-sm focus:outline-none focus:border-electric-600"
-            />
-          </form>
-          <div className="flex flex-col space-y-2 pt-2 border-t border-slate-100">
-            <Link
-              to="/explore"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-sm flex items-center gap-2"
-            >
-              <BookOpen className="w-4 h-4 text-electric-600" />
-              <span>Explore Catalog</span>
-            </Link>
-            <Link
-              to="/submit"
-              onClick={() => setMobileMenuOpen(false)}
-              className="px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-sm flex items-center gap-2"
-            >
-              <PlusCircle className="w-4 h-4 text-electric-600" />
-              <span>Submit New Library</span>
-            </Link>
-          </div>
-        </div>
-      )}
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.15 }}
+            className="md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-4 space-y-3"
+          >
+            <form onSubmit={handleSearch} className="relative">
+              <Search className="absolute left-3 top-2.5 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search libraries..."
+                className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50 border border-slate-200 rounded-sm focus:outline-none focus:border-electric-600"
+              />
+            </form>
+            <div className="flex flex-col space-y-2 pt-2 border-t border-slate-100">
+              <Link
+                to="/explore"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-sm flex items-center gap-2 transition-colors"
+              >
+                <BookOpen className="w-4 h-4 text-electric-600" />
+                <span>Explore Catalog</span>
+              </Link>
+              <Link
+                to="/dashboard"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-sm flex items-center gap-2 transition-colors"
+              >
+                <LayoutDashboard className="w-4 h-4 text-electric-600" />
+                <span>Admin Dashboard</span>
+              </Link>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </header>
   )
 }

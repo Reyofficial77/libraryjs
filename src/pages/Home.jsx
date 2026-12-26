@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import { motion } from 'motion/react'
 import { Search, ArrowRight, Star, Download, ShieldCheck, Zap, Layers } from 'lucide-react'
 
 export function Home() {
@@ -35,34 +36,59 @@ export function Home() {
   return (
     <div className="space-y-12 pb-16">
       {/* Hero Section */}
-      <section className="bg-slate-50 border-b border-slate-200 py-16 md:py-24 px-4 text-center">
-        <div className="max-w-4xl mx-auto space-y-6">
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-electric-50 text-electric-700 text-xs font-medium rounded-sm border border-electric-100">
+      <section className="bg-slate-50 border-b border-slate-200 py-16 md:py-24 px-4 text-center overflow-hidden">
+        <motion.div
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.25 }}
+          className="max-w-4xl mx-auto space-y-6"
+        >
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.15 }}
+            className="inline-flex items-center gap-2 px-3 py-1 bg-electric-50 text-electric-700 text-xs font-medium rounded-sm border border-electric-100"
+          >
             <Zap className="w-3.5 h-3.5" />
             <span>JavaScript Ecosystem Directory v1.0</span>
-          </div>
-          <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
+          </motion.div>
+          <motion.h1
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, delay: 0.05 }}
+            className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900"
+          >
             Discover the Best JavaScript Libraries & <span className="text-electric-600">Tools</span> for Your Project
-          </h1>
-          <p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto">
+          </motion.h1>
+          <motion.p
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, delay: 0.1 }}
+            className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto"
+          >
             Curated, verified open-source libraries, frameworks, state management, and utilities for modern developers.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+          </motion.p>
+          <motion.div
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.2, delay: 0.15 }}
+            className="flex flex-wrap items-center justify-center gap-4 pt-4"
+          >
             <Link
               to="/explore"
-              className="px-6 py-3 bg-electric-600 text-white font-medium rounded-sm hover:bg-electric-700 transition-colors flex items-center gap-2"
+              className="px-6 py-3 bg-electric-600 text-white font-medium rounded-sm hover:bg-electric-700 hover:-translate-y-0.5 active:translate-y-0 transition-interactive flex items-center gap-2"
             >
               <span>Explore Catalog</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
             <Link
-              to="/submit"
-              className="px-6 py-3 bg-white text-slate-700 font-medium border border-slate-300 rounded-sm hover:bg-slate-50 transition-colors"
+              to="/login"
+              className="px-6 py-3 bg-white text-slate-700 font-medium border border-slate-300 rounded-sm hover:bg-slate-50 hover:-translate-y-0.5 active:translate-y-0 transition-interactive"
             >
-              Submit Library
+              Admin Login
             </Link>
-          </div>
-        </div>
+          </motion.div>
+        </motion.div>
       </section>
 
       {/* Categories Grid */}
@@ -76,24 +102,31 @@ export function Home() {
             View All &rarr;
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {categories.map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => handleCategoryClick(cat.slug)}
-              className="p-5 bg-white border border-slate-200 rounded-sm text-left hover:border-electric-600 transition-colors group flex flex-col justify-between h-32"
-            >
-              <div>
-                <h3 className="font-semibold text-slate-900 group-hover:text-electric-600 transition-colors">
-                  {cat.name}
-                </h3>
-              </div>
-              <span className="text-xs text-slate-500 font-mono">
-                {cat.count || 0} Libraries
-              </span>
-            </button>
-          ))}
-        </div>
+        {loading ? (
+          <div className="text-center py-12 text-slate-500 animate-pulse-soft">Loading data from database...</div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {categories.map((cat, i) => (
+              <motion.button
+                key={cat.id}
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.1 + i * 0.03 }}
+                onClick={() => handleCategoryClick(cat.slug)}
+                className="p-5 bg-white border border-slate-200 rounded-sm text-left hover:border-electric-600 hover:-translate-y-0.5 transition-interactive group flex flex-col justify-between h-32"
+              >
+                <div>
+                  <h3 className="font-semibold text-slate-900 group-hover:text-electric-600 transition-colors">
+                    {cat.name}
+                  </h3>
+                </div>
+                <span className="text-xs text-slate-500 font-mono">
+                  {cat.count || 0} Libraries
+                </span>
+              </motion.button>
+            ))}
+          </div>
+        )}
       </section>
 
       {/* Featured Libraries */}
@@ -108,13 +141,16 @@ export function Home() {
           </Link>
         </div>
         {loading ? (
-          <div className="text-center py-12 text-slate-500">Loading data from database...</div>
+          <div className="text-center py-12 text-slate-500 animate-pulse-soft">Loading data from database...</div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {featuredLibraries.map((lib) => (
-              <div
+            {featuredLibraries.map((lib, i) => (
+              <motion.div
                 key={lib.id}
-                className="p-6 bg-white border border-slate-200 rounded-sm flex flex-col justify-between space-y-4 hover:border-slate-400 transition-colors"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.1 + i * 0.04 }}
+                className="p-6 bg-white border border-slate-200 rounded-sm flex flex-col justify-between space-y-4 hover:border-slate-400 hover:-translate-y-0.5 transition-interactive"
               >
                 <div className="space-y-2">
                   <div className="flex items-start justify-between">
@@ -155,7 +191,7 @@ export function Home() {
                     </Link>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
         )}

@@ -1,8 +1,9 @@
 import 'dotenv/config';
+import crypto from 'node:crypto';
 import { neon } from '@neondatabase/serverless';
 import { drizzle } from 'drizzle-orm/neon-http';
-import { eq, sql } from 'drizzle-orm';
-import { categories, libraries, libraryCategories, tags, libraryTags, libraryExternalMetadata } from './schema.js';
+import { sql } from 'drizzle-orm';
+import { categories, libraries, libraryCategories, tags, libraryTags, libraryExternalMetadata, users } from './schema.js';
 
 const sql = neon(process.env.DATABASE_URL);
 if (!process.env.DATABASE_URL) {
@@ -65,6 +66,12 @@ const seedLibraries = [
   },
 ];
 
+const hashPassword = (password) => {
+  const salt = crypto.randomBytes(16).toString('hex');
+  const hash = crypto.scryptSync(password, salt, 64).toString('hex');
+  return `scrypt:${salt}:${hash}`;
+};
+
 async function main() {
   console.log('Seeding categories...');
   for (const c of seedCategories) {
@@ -99,6 +106,21 @@ async function main() {
       await db.insert(libraryExternalMetadata).values({ libraryId: libId, ...metadata, syncedAt: new Date() }).onConflictDoNothing();
     }
   }
+  // Seed initial admin user. ADMIN_PASSWORD must be set in production; the fallback is for local dev only.
+  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@libraryjs.local').toLowerCase();
+  const adminPassword = process.env.ADMIN_PASSWORD || 'admin123';
+  if (!process.env.ADMIN_PASSWORD) console.warn('ADMIN_PASSWORD not set; using local dev default');
+  if (adminPassword.length < 8) {
+    throw new Error('ADMIN_PASSWORD must be at least 8 characters');
+  }
+  await db.insert(users).values({
+    email: adminEmail,
+    displayName: process.env.ADMIN_USERNAME || 'admin',
+    passwordHash: hashPassword(adminPassword),
+    role: 'admin',
+  }).onConflictDoNothing();
+  console.log('Admin user seeded:', adminEmail);
+
   console.log('Seed complete.');
 }
 

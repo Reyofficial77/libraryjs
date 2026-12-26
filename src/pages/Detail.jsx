@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { motion } from 'motion/react'
 import { Star, Download, ExternalLink, GitBranch, Copy, Check, ArrowLeft, ShieldCheck, Calendar, User, Tag } from 'lucide-react'
 
 export function Detail() {
@@ -61,9 +62,14 @@ export function Detail() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <motion.div
+      initial={{ opacity: 0, y: 8 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.2 }}
+      className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8"
+    >
       {/* Back button */}
-      <Link to="/explore" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-electric-600 font-medium">
+      <Link to="/explore" className="inline-flex items-center gap-1.5 text-sm text-slate-600 hover:text-electric-600 font-medium animate-fade-in-up">
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Exploration</span>
       </Link>
@@ -116,7 +122,7 @@ export function Detail() {
             <span className="text-electric-400">$ {installCommand}</span>
             <button
               onClick={handleCopy}
-              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs rounded text-slate-200 flex items-center gap-1.5 transition-colors"
+              className="px-3 py-1.5 bg-slate-800 hover:bg-slate-700 text-xs rounded text-slate-200 flex items-center gap-1.5 transition-interactive"
             >
               {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span>{copied ? 'Copied!' : 'Copy'}</span>
@@ -178,6 +184,6 @@ export function Detail() {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   )
 }

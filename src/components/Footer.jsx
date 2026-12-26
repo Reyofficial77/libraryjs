@@ -20,23 +20,23 @@ export function Footer() {
           <div className="space-y-3">
             <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Explore</h4>
             <ul className="space-y-2 text-sm text-slate-600">
-              <li><Link to="/explore?category=frameworks" className="hover:text-electric-600">Frameworks</Link></li>
-              <li><Link to="/explore?category=styling" className="hover:text-electric-600">Styling & UI</Link></li>
-              <li><Link to="/explore?category=database" className="hover:text-electric-600">Database & ORM</Link></li>
-              <li><Link to="/explore?category=utilities" className="hover:text-electric-600">Utilities</Link></li>
+              <li><Link to="/explore?category=frameworks" className="hover:text-electric-600 transition-colors">Frameworks</Link></li>
+              <li><Link to="/explore?category=styling" className="hover:text-electric-600 transition-colors">Styling & UI</Link></li>
+              <li><Link to="/explore?category=database" className="hover:text-electric-600 transition-colors">Database & ORM</Link></li>
+              <li><Link to="/explore?category=utilities" className="hover:text-electric-600 transition-colors">Utilities</Link></li>
             </ul>
           </div>
           <div className="space-y-3">
-            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Contribute</h4>
+            <h4 className="text-sm font-semibold text-slate-900 uppercase tracking-wider">Administration</h4>
             <ul className="space-y-2 text-sm text-slate-600">
-              <li><Link to="/submit" className="hover:text-electric-600">Submit Library</Link></li>
-              <li><a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-electric-600">GitHub Repository</a></li>
-              <li><Link to="/explore" className="hover:text-electric-600">API & Data</Link></li>
+              <li><Link to="/dashboard" className="hover:text-electric-600 transition-colors">Admin Dashboard</Link></li>
+              <li><Link to="/login" className="hover:text-electric-600 transition-colors">Admin Login</Link></li>
+              <li><a href="https://github.com" target="_blank" rel="noreferrer" className="hover:text-electric-600 transition-colors">GitHub Repository</a></li>
             </ul>
           </div>
         </div>
         <div className="mt-8 pt-8 border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-          <p>&copy; {new Date().getFullYear()} LibraryJS. Built with React, Vite, and Tailwind CSS.</p>
+          <p>&copy; {new Date().getFullYear()} LibraryJS. Built with React, Vite, Tailwind CSS, and Motion.</p>
           <p className="mt-2 sm:mt-0">Powered by the open-source JavaScript ecosystem.</p>
         </div>
       </div>

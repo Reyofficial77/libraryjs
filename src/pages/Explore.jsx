@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react'
 import { useSearchParams, Link } from 'react-router-dom'
+import { motion } from 'motion/react'
 import { Search, Star, Download, Filter, SlidersHorizontal } from 'lucide-react'
 
 export function Explore() {
@@ -119,7 +120,7 @@ export function Explore() {
           <div className="space-y-1">
             <button
               onClick={() => handleCategoryChange('')}
-              className={`w-full text-left px-3 py-2 text-sm font-medium rounded-sm transition-colors flex items-center justify-between ${
+              className={`w-full text-left px-3 py-2 text-sm font-medium rounded-sm transition-interactive flex items-center justify-between ${
                 !selectedCategory
                   ? 'bg-electric-600 text-white'
                   : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -131,7 +132,7 @@ export function Explore() {
               <button
                 key={cat.id}
                 onClick={() => handleCategoryChange(cat.slug)}
-                className={`w-full text-left px-3 py-2 text-sm font-medium rounded-sm transition-colors flex items-center justify-between ${
+                className={`w-full text-left px-3 py-2 text-sm font-medium rounded-sm transition-interactive flex items-center justify-between ${
                   selectedCategory === cat.slug
                     ? 'bg-electric-600 text-white'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900'
@@ -161,10 +162,13 @@ export function Explore() {
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {libraries.map((lib) => (
-                <div
+              {libraries.map((lib, i) => (
+                <motion.div
                   key={lib.id}
-                  className="p-6 bg-white border border-slate-200 rounded-sm flex flex-col justify-between space-y-4 hover:border-slate-400 transition-colors"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.15, delay: Math.min(i * 0.03, 0.3) }}
+                  className="p-6 bg-white border border-slate-200 rounded-sm flex flex-col justify-between space-y-4 hover:border-slate-400 hover:-translate-y-0.5 transition-interactive"
                 >
                   <div className="space-y-2">
                     <div className="flex items-start justify-between">
@@ -205,7 +209,7 @@ export function Explore() {
                       </Link>
                     </div>
                   </div>
-                </div>
+                </motion.div>
               ))}
             </div>
           )}

@@ -1,0 +1,165 @@
+import React, { useState, useEffect } from 'react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Search, ArrowRight, Star, Download, ShieldCheck, Zap, Layers } from 'lucide-react'
+
+export function Home() {
+  const [categories, setCategories] = useState([])
+  const [featuredLibraries, setFeaturedLibraries] = useState([])
+  const [loading, setLoading] = useState(true)
+  const navigate = useNavigate()
+
+  useEffect(() => {
+    async function loadData() {
+      try {
+        const [catRes, libRes] = await Promise.all([
+          fetch('/api/categories'),
+          fetch('/api/libraries?limit=6')
+        ])
+        const catJson = await catRes.json()
+        const libJson = await libRes.json()
+        if (catJson.data) setCategories(catJson.data)
+        if (libJson.data) setFeaturedLibraries(libJson.data)
+      } catch (err) {
+        console.error('Failed to load home data:', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+    loadData()
+  }, [])
+
+  const handleCategoryClick = (slug) => {
+    navigate(`/explore?category=${slug}`)
+  }
+
+  return (
+    <div className="space-y-12 pb-16">
+      {/* Hero Section */}
+      <section className="bg-slate-50 border-b border-slate-200 py-16 md:py-24 px-4 text-center">
+        <div className="max-w-4xl mx-auto space-y-6">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-electric-50 text-electric-700 text-xs font-medium rounded-sm border border-electric-100">
+            <Zap className="w-3.5 h-3.5" />
+            <span>Direktori Ekosistem JavaScript v1.0</span>
+          </div>
+          <h1 className="text-3xl md:text-5xl font-bold tracking-tight text-slate-900">
+            Temukan Pustaka & Tool JavaScript <span className="text-electric-600">Terbaik</span> untuk Proyek Anda
+          </h1>
+          <p className="text-base md:text-lg text-slate-600 max-w-2xl mx-auto">
+            Kurasi pustaka, framework, state management, dan utilitas open-source terverifikasi untuk developer modern.
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
+            <Link
+              to="/explore"
+              className="px-6 py-3 bg-electric-600 text-white font-medium rounded-sm hover:bg-electric-700 transition-colors flex items-center gap-2"
+            >
+              <span>Jelajahi Katalog</span>
+              <ArrowRight className="w-4 h-4" />
+            </Link>
+            <Link
+              to="/submit"
+              className="px-6 py-3 bg-white text-slate-700 font-medium border border-slate-300 rounded-sm hover:bg-slate-50 transition-colors"
+            >
+              Kirim Library
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Categories Grid */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <Layers className="w-5 h-5 text-electric-600" />
+            <span>Kategori Populer</span>
+          </h2>
+          <Link to="/explore" className="text-sm font-medium text-electric-600 hover:underline">
+            Lihat Semua &rarr;
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          {categories.map((cat) => (
+            <button
+              key={cat.id}
+              onClick={() => handleCategoryClick(cat.slug)}
+              className="p-5 bg-white border border-slate-200 rounded-sm text-left hover:border-electric-600 transition-colors group flex flex-col justify-between h-32"
+            >
+              <div>
+                <h3 className="font-semibold text-slate-900 group-hover:text-electric-600 transition-colors">
+                  {cat.name}
+                </h3>
+              </div>
+              <span className="text-xs text-slate-500 font-mono">
+                {cat.count || 0} Pustaka
+              </span>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Featured Libraries */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between mb-6">
+          <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+            <ShieldCheck className="w-5 h-5 text-electric-600" />
+            <span>Pustaka Terbaru & Unggulan</span>
+          </h2>
+          <Link to="/explore" className="text-sm font-medium text-electric-600 hover:underline">
+            Eksplorasi Lengkap &rarr;
+          </Link>
+        </div>
+        {loading ? (
+          <div className="text-center py-12 text-slate-500">Memuat data dari database...</div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {featuredLibraries.map((lib) => (
+              <div
+                key={lib.id}
+                className="p-6 bg-white border border-slate-200 rounded-sm flex flex-col justify-between space-y-4 hover:border-slate-400 transition-colors"
+              >
+                <div className="space-y-2">
+                  <div className="flex items-start justify-between">
+                    <Link to={`/library/${lib.slug}`} className="font-bold text-lg text-slate-900 hover:text-electric-600">
+                      {lib.name}
+                    </Link>
+                    {lib.latestVersion && (
+                      <span className="text-xs font-mono px-2 py-0.5 bg-slate-100 text-slate-700 rounded-sm">
+                        v{lib.latestVersion}
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-sm text-slate-600 line-clamp-2">
+                    {lib.shortDescription}
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-4 border-t border-slate-100">
+                  <div className="flex items-center justify-between text-xs text-slate-500 font-mono">
+                    <span className="flex items-center gap-1">
+                      <Star className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                      {lib.githubStars ? lib.githubStars.toLocaleString() : 'N/A'}
+                    </span>
+                    <span className="flex items-center gap-1">
+                      <Download className="w-3.5 h-3.5 text-slate-400" />
+                      {lib.npmDownloads ? `${lib.npmDownloads.toLocaleString()}/bln` : 'N/A'}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between pt-2">
+                    <code className="text-xs bg-slate-50 px-2 py-1 rounded border border-slate-200 text-slate-700 font-mono truncate max-w-[200px]">
+                      npm i {lib.npmPackageName || lib.name.toLowerCase()}
+                    </code>
+                    <Link
+                      to={`/library/${lib.slug}`}
+                      className="text-xs font-medium text-electric-600 hover:underline"
+                    >
+                      Detail &rarr;
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </section>
+    </div>
+  )
+}
